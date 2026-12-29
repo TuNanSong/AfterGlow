@@ -45,7 +45,7 @@ cp frontend/e2e/owner.spec.mjs "$QA/"
 (
   cd "$QA"
   npm init -y >/dev/null
-  npm install --no-audit --no-fund @playwright/test@1.51.1
+  npm install --no-audit --no-fund @playwright/test@1.62.1
   npx playwright install chromium
   AG_TEST_MAIL=debug npx playwright test owner.spec.mjs --workers=1
   AG_TEST_MAIL=smtp npx playwright test owner.spec.mjs --workers=1

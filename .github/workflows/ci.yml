@@ -15,17 +15,17 @@ permissions:
 
 jobs:
   frontend-and-backend:
-    # Playwright 1.51.1 includes Chromium dependencies for Ubuntu 24.04.
+    # Pin the runner and use Chromium with native Web Crypto Ed25519 support.
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: "22"
           cache: npm
           cache-dependency-path: frontend/package-lock.json
-      - uses: actions/setup-go@v5
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version: "1.26"
           cache-dependency-path: backend/go.sum
@@ -108,8 +108,8 @@ jobs:
           (
             cd "$TMP_E2E/runner"
             npm init -y >/dev/null 2>&1
-            npm install --no-audit --no-fund @playwright/test@1.51.1
-            npx playwright install chromium --with-deps
+            npm install --no-audit --no-fund @playwright/test@1.62.1
+            npx playwright install --with-deps --only-shell chromium
             BASE_URL=http://127.0.0.1:18090 npx playwright test smoke.spec.mjs
             AG_TEST_MAIL=debug npx playwright test owner.spec.mjs --workers=1
             AG_TEST_MAIL=smtp npx playwright test owner.spec.mjs --workers=1
@@ -119,7 +119,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Validate shell scripts & Docker Compose configurations
         run: |
           make deploy-validate

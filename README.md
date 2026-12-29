@@ -8,6 +8,8 @@ AfterGlow 是一个可以自己部署的数字遗产平台。提前写好信、�
 
 [**下载最新版**](https://github.com/TuNanSong/AfterGlow/releases/latest) · [**离线拆一封样信**](https://github.com/TuNanSong/AfterGlow/releases/download/v0.3.4/AfterGlow-Practice.html) · [**如何选择安装包**](docs/DOWNLOADS.md) · [**部署说明**](#快速启动)
 
+开通账号和拆信需要浏览器支持 Ed25519。建议使用更新到当前版本的浏览器。使用 Chrome 时请确认[版本为 137 或更高](https://developer.chrome.com/release-notes/137)。访问自建站点请使用 HTTPS，本地试用可用回环地址。
+
 ## 从写信到交付
 
 - **写好，先自己保管。** 一套实例由一位本人管理。信件正文和附件在浏览器里加密。可以先封存给自己，之后再决定交给谁。
