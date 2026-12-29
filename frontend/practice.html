@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- PRACTICE_POLICY -->
+  <meta name="theme-color" content="#f9f6f0">
+  <meta name="description" content="用一封虚构的家书，亲手试一次离线收信。无需登录，也不会发邮件。">
+  <title>试收一封样信 · AfterGlow</title>
+  <link rel="icon" href="/favicon.svg">
+  <link rel="stylesheet" href="/src/practice/practice.css">
+</head>
+<body data-stage="sealed">
+  <header>
+    <div class="brand"><img src="/icon-192.png" width="30" height="30" alt=""><span>After<span class="glow-text-sky">Glow</span></span></div>
+    <nav aria-label="体验导航">
+      <button type="button" id="reset" hidden>重来</button>
+      <a href="/" data-hosted hidden>返回</a>
+      <span data-standalone hidden>离线体验</span>
+    </nav>
+  </header>
+  <main>
+    <section data-step="sealed" aria-labelledby="sealed-heading">
+      <h1 id="sealed-heading" tabindex="-1">外婆的老照片</h1>
+      <button type="button" id="open" disabled aria-describedby="local-note">
+        <span class="art" aria-hidden="true">
+          <span class="paper">
+            <span class="stamp"><img src="/icon-192.png" alt="" width="48" height="48"></span>
+            <span class="postmark"><i></i><i></i><i></i></span>
+            <strong>小满&nbsp; 亲启</strong>
+            <span class="sender">家书</span>
+          </span>
+          <span class="ticket"><small>演示卡</small><span class="ticket-mark">After<span class="glow-text-sky">Glow</span></span><i></i><i></i></span>
+        </span>
+        <span class="primary" id="open-label">拆开样信</span>
+      </button>
+      <p class="note" id="local-note">本机演示，不发邮件。</p>
+      <noscript>请启用浏览器中的 JavaScript 来运行本地样信。</noscript>
+      <p id="error" role="alert"></p>
+    </section>
+    <section data-step="letter" aria-labelledby="letter-heading" hidden>
+      <article class="stationery">
+        <img class="postage" width="132" height="108" alt="">
+        <div id="body"></div>
+        <div class="verified">
+          <span>样信签名已核对</span>
+          <span id="fingerprint" title="样信公钥指纹"></span>
+        </div>
+      </article>
+      <div class="reply">
+        <h2>试着回个暗号</h2>
+        <div id="choices" role="group" aria-label="选择信里的暗号" aria-describedby="feedback"></div>
+        <p class="note" role="status" id="feedback">只回暗号，纸卡自己留。</p>
+      </div>
+    </section>
+    <section data-step="done" aria-labelledby="done-heading" hidden>
+      <div class="stationery">
+        <img class="postage" width="132" height="108" alt="">
+        <h1 id="done-heading" tabindex="-1">暗号对上了。</h1>
+        <p class="note">试读完成，无需回复。</p>
+        <h2>和亲友演练</h2>
+        <ol>
+          <li>当面交纸卡，约好回信方式。</li>
+          <li>在「托付」里选「亲友演练」。</li>
+          <li>寄出演练包，请对方回完整暗号。</li>
+        </ol>
+      </div>
+      <div class="finish">
+        <button type="button" class="primary" data-hosted hidden id="share">复制试读链接</button>
+        <button type="button" class="primary" data-standalone hidden id="again">重新试收</button>
+        <button type="button" id="show-letter">再读一遍</button>
+      </div>
+      <p id="copied" role="status" class="note"></p>
+      <input id="sample-url" aria-label="试读链接" readonly hidden>
+    </section>
+  </main>
+  <footer>
+    <details id="export" hidden>
+      <summary>离线试读</summary>
+      <div>
+        <p>保存同一编号的样信和演示卡。断网后，用已下载的 <code>afterglow-decrypt.html</code> 打开密文，填入卡上的来源公钥和专属访问密钥。</p>
+        <button type="button" id="download-bundle">下载样信密文</button>
+        <button type="button" id="download-card">下载演示卡</button>
+        <a data-hosted hidden download href="/api/v1/vault/offline-decryptor?download=1">下载离线工具</a>
+      </div>
+    </details>
+    <details>
+      <summary>何时寄出正式信件？</summary>
+      <div><p>逾期先提醒本人。启用见证时还需核实近况。所有信件都要等异议期结束，才会按约定寄出。</p>
+      <p>失联不等于死亡。信件寄出后可能无法撤回。AfterGlow 不代办继承或救援。</p></div>
+    </details>
+  </footer>
+  <script type="module" src="/src/practice/main.ts"></script>
+</body>
+</html>

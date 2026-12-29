@@ -1,0 +1,24 @@
+# Caddy 2.11 production reverse proxy for AfterGlow
+# Note: If placing Cloudflare or another CDN in front of Caddy, configure trusted_proxies
+# so real client IPs reach AfterGlow rate limiters accurately.
+
+{$AFTERGLOW_DOMAIN} {
+    encode zstd gzip
+
+    header {
+        Strict-Transport-Security "max-age=31536000; includeSubDomains"
+        X-Content-Type-Options "nosniff"
+        Referrer-Policy "no-referrer"
+        -Server
+    }
+
+    # Matches AfterGlow's 38 MiB vault upload limit with headroom
+    request_body {
+        max_size 42MB
+    }
+
+    reverse_proxy afterglow:8080 {
+        header_up X-Real-IP {remote_host}
+        header_up X-Forwarded-Proto {scheme}
+    }
+}

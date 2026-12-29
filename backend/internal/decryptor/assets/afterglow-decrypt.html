@@ -1,0 +1,1450 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-RPi3nWLuGDgKBP9Iu3IjxmsaxzobuXIKAY2aoGpReNo='; script-src 'sha256-teTmT+M3wzE4Cv/u+r4rpVzENXI/XAA7tX/DxaVMVvo='; img-src data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'; frame-ancestors 'none';">
+  <title>离线拆信 · AfterGlow</title>
+  <style>
+    :root {
+      --bg: #f9f6f0;
+      --surface: #fffefb;
+      --surface-soft: #f2ede4;
+      --border: #dedbd5;
+      --text: #14161f;
+      --muted: #555965;
+      --accent: #14161f;
+      --accent-hover: #262a3a;
+      --accent-soft: #fdf3e4;
+      --ok: #1e5f42;
+      --ok-soft: #eaf6f0;
+      --danger: #9f2a26;
+      --danger-soft: #fdf0f0;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: clamp(24px, 6vh, 62px) 20px 72px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.65;
+    }
+    .container { max-width: 660px; margin: 0 auto; overflow-wrap: anywhere; }
+    .header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 22px;
+      margin-bottom: 24px;
+    }
+    .brand { display: flex; align-items:center; gap: 9px; font: bold 19px Georgia, serif; letter-spacing:-0.025em; margin-bottom: 30px; }
+    .brand::before { content:""; width:20px; height:25px; border-radius:10px 10px 0 0; background:radial-gradient(ellipse 62% 47% at 50% 98%, #fffaf0, transparent),linear-gradient(#627fe5,#9e8dea 42%,#eebc6c 80%,#f4ca88); }
+    h1 { margin: 0 0 8px; font: 600 30px/1.28 "Songti SC", "STSong", serif; letter-spacing: -0.02em; }
+    .subtitle { margin: 0; color: var(--muted); font-size: 14px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: clamp(16px,4vw,24px);
+      margin-bottom: 18px;
+    }
+    .card h2 { margin: 0 0 14px; font-size: 16px; font-weight: 650; color: #14161f; }
+    label { display: block; font-size: 13px; font-weight: 500; color: var(--muted); margin-bottom: 6px; }
+    input[type="text"], textarea, select {
+      width: 100%;
+      background: #fffdf9;
+      color: var(--text);
+      border: 1px solid #dcd3c4;
+      border-radius: 10px;
+      padding: 11px 13px;
+      font-family: var(--mono);
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    input[type="text"]:focus, textarea:focus, select:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(197, 122, 41, 0.14);
+    }
+    .field { margin-bottom: 16px; }
+    summary, button, .dropzone { cursor:pointer; min-height:44px; touch-action:manipulation; }
+    summary { font-size: 13px; color:var(--muted); padding:11px 0 6px; }
+    :focus-visible { outline:2px solid #8c4516; outline-offset:4px; }
+    details .field { margin-bottom:0; }
+    input[type="text"]::placeholder, textarea::placeholder { color:var(--muted); }
+    .hint { font-size: 12px; color: var(--muted); margin-top: 6px; }
+    .hint-ok { color: var(--ok); font-weight: 500; }
+    .hint-err { color: var(--danger); font-weight: 500; }
+    .dropzone {
+      border: 1.5px dashed #d6cbb9;
+      background: var(--surface-soft);
+      border-radius: 12px;
+      padding: 20px;
+      text-align: center;
+      color: #5a5147;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .dropzone:hover { border-color: var(--accent); background: var(--accent-soft); }
+    .hidden { display: none; }
+    .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 14px; }
+    button {
+      border: none;
+      border-radius: 10px;
+      padding: 11px 18px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .btn-primary { background: var(--accent); color: #fffefb; }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-secondary { background: var(--surface-soft); color: var(--text); border: 1px solid var(--border); }
+    .btn-secondary:hover { background: #ede6da; }
+    button:disabled { opacity: 0.5; cursor: default; }
+    #archivePanel { margin: 12px 0; }
+    #archivePanel select { font-family: inherit; text-overflow: ellipsis; }
+    .caution { color: #804410; font-size: 13px; margin: 8px 0 14px; }
+    #structuredOut h3 { font: 600 20px/1.5 "Songti SC", "STSong", serif; margin: 0 0 12px; }
+    #structuredOut h4 { margin: 18px 0 6px; }
+    #structuredOut p, #structuredOut dd { white-space: pre-wrap; font-size: 14px; margin: 6px 0; }
+    #structuredOut dl, .file-row { margin: 8px 0; padding: 12px 0; border-top: 1px solid var(--border); }
+    #structuredOut dt { font-size: 12px; color: var(--muted); }
+    #structuredOut dd { margin: 0 0 6px; }
+    .file-row { display: flex; align-items: center; gap: 10px; justify-content: space-between; flex-wrap: wrap; }
+    .file-row div { flex: 1 1 140px; min-width: 0; font-size: 14px; }
+    .file-row small { display: block; color: var(--muted); }
+    #rawDetails pre { max-height: 24em; overflow: auto; font: 12px/1.6 var(--mono); }
+    .status {
+      border-radius: 10px;
+      padding: 13px 15px;
+      font-size: 14px;
+      margin-top: 14px;
+      display: none;
+    }
+    .status.ok {
+      display: block;
+      background: var(--ok-soft);
+      border: 1px solid #b8e0cb;
+      color: #1f5c41;
+    }
+    .status.error {
+      display: block;
+      background: var(--danger-soft);
+      border: 1px solid #f0c2c2;
+      color: #8f2d2d;
+    }
+    .drill-banner {
+      display: none;
+      margin-bottom: 14px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      border: 1px solid #ecc995;
+      color: #875013;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .drill-banner.visible { display: block; }
+    #copyDrillStatus { flex-basis: 100%; color: var(--muted); font-size: 14px; }
+    #copyDrillStatus:empty { display: none; }
+    @media (max-width: 390px) { #copyDrillBtn { flex-basis: 100%; } }
+    .result-box {
+      background: #fffdf9;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      margin-top: 12px;
+    }
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(200px,100%), 1fr));
+      gap: 10px;
+      font-size: 12px;
+      color: var(--muted);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      font-family: var(--mono);
+    }
+    .plaintext {
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-size: 15px;
+      line-height: 1.85;
+      color: #1f1b18;
+      margin: 0;
+    }
+    @media (max-width:640px){ input[type="text"], textarea, select { font-size:16px; } .actions button { flex:auto; } .header { margin-bottom:16px; padding-bottom:16px; } .brand {margin-bottom:20px;} }
+    @media print {
+      body { background: #fff; color: #111; padding: 0; }
+      .card.input-card, .actions, .header .subtitle, #envBanner, #rawDetails, .file-row button { display: none !important; }
+      .card, .result-box { border: 1px solid #ccc; box-shadow: none; background: #fff; color: #111; }
+      .plaintext { color: #111; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="brand">AfterGlow</div>
+      <h1>离线拆信</h1>
+      <p class="subtitle">请用事先保存的可信工具。断网后也能打开。</p>
+      <div id="envBanner" class="status"></div>
+    </header>
+
+    <section class="card input-card">
+      <h2>选择密文包</h2>
+      <div class="field">
+        <div id="dropzone" role="button" tabindex="0" aria-label="选择密文包文件" class="dropzone">
+          <div id="fileLabel">选择或拖入密文包、应急归档</div>
+          <input id="fileInput" class="hidden" type="file" accept=".json,.agbundle,application/json">
+        </div>
+      </div>
+      <div id="archivePanel" class="hidden">
+        <p class="caution">整份归档含收信人的称呼和邮箱，请勿转发。只提取对应单包，需配套纸卡才能拆信。</p>
+        <label for="archiveChoice">选择单包</label>
+        <select id="archiveChoice"></select>
+        <p class="hint" id="archiveInfo" role="status"></p>
+        <button id="extractBtn" class="btn-secondary" disabled type="button">下载所选密文包</button>
+      </div>
+      <details id="paste"><summary>粘贴密文</summary>
+      <div class="field">
+        <label for="bundleText">密文包（JSON）</label>
+        <textarea id="bundleText" autocomplete="off" spellcheck="false" rows="4" placeholder='{"manifest": {...}, "owner_signature_b64url": "..."}'></textarea>
+      </div>
+      </details>
+    </section>
+
+    <section class="card input-card">
+      <h2>核对应急纸卡</h2>
+      <div class="field">
+        <label for="ownerPubInput">来源公钥</label>
+        <input id="ownerPubInput" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="填入纸卡下方的公钥">
+        <div id="pubFingerprintHint" class="hint">请核对纸卡上的短码。</div>
+      </div>
+      <div class="field">
+        <label for="claimKeyInput">专属访问密钥</label>
+        <input id="claimKeyInput" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="AGCK1-XXXXX-XXXXX-...">
+        <div id="checksumHint" class="hint">请逐组输入，勿转发密钥。</div>
+      </div>
+      <div class="actions">
+        <button id="decryptBtn" class="btn-primary" type="button">核验并拆信</button>
+        <button id="clearBtn" class="btn-secondary" type="button">清空</button>
+      </div>
+      <div id="statusBox" class="status" role="alert"></div>
+    </section>
+
+    <section id="resultSection" class="card hidden">
+      <h2>信件内容</h2>
+      <div id="drillBanner" class="drill-banner"></div>
+      <div id="resultBox" class="result-box">
+        <details id="verification">
+          <summary id="verificationHeading">核验详情</summary>
+          <div id="metaGrid" class="meta-grid"></div>
+        </details>
+        <div id="structuredOut"></div>
+        <pre id="plaintextOut" class="plaintext"></pre>
+        <details id="rawDetails" class="hidden">
+          <summary>查看原文（JSON）</summary>
+          <pre id="rawContent" class="plaintext"></pre>
+        </details>
+      </div>
+      <div class="actions">
+        <button id="copyDrillBtn" class="btn-primary" type="button" hidden disabled>复制暗号</button>
+        <button id="printBtn" class="btn-secondary" type="button">打印</button>
+        <button id="downloadBtn" class="btn-secondary" type="button">另存明文</button>
+        <span id="copyDrillStatus" role="status"></span>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const SCHEMA_VERSION = "afterglow.bundle.v1";
+      const CRYPTO_SUITE = "ag-v1";
+      const WRAP_MODE = "claim_key_v1";
+      const BUNDLE_SIG_DOMAIN = "afterglow-bundle-sig-v1";
+      const HKDF_CLAIM_SALT = "afterglow-claim-v1";
+      const HKDF_CLAIM_INFO = "dek-wrap-v1";
+      const HKDF_REC_SALT = "afterglow-rec-v1";
+      const HKDF_REC_AUTH_INFO = "recovery-auth-v1";
+      const HKDF_REC_KEK_INFO = "recovery-kek-v1";
+      const CLAIM_ID_DOMAIN = "afterglow-claim-id-v1";
+      const CLAIM_PREFIX = "AGCK1";
+      const CROCKFORD = "0123456789ABCDEFGHJKMNPQRSTVWXYZ";
+
+      const MAX_BUNDLE_BYTES = 36 * 1024 * 1024;
+      const MAX_ARCHIVE_BYTES = 128 * 1024 * 1024;
+      const MAX_ARCHIVE_ENTRIES = 2000;
+      const MAX_PAYLOAD_CIPHERTEXT_BYTES = 32 * 1024 * 1024;
+      const MAX_LABEL_BYTES = 256;
+      const MAX_CANONICAL_DEPTH = 16;
+
+      const SAFE_ID_RE = /^[A-Za-z0-9_-]{1,64}$/;
+      const CLAIM_KEY_ID_RE = /^[0-9a-f]{16}$/;
+      const RFC3339_UTC_RE = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2}):(\d{2})Z$/;
+
+      const ALLOWED_BUNDLE_KEYS = new Set(["manifest", "owner_signature_b64url"]);
+      const ALLOWED_MANIFEST_KEYS = new Set([
+        "schema_version", "crypto_suite", "bundle_id", "release_id", "is_drill",
+        "item_id", "item_version", "created_at", "owner_sign_pub_b64url",
+        "recipient_id", "recipient_label", "wrapped_dek", "payload"
+      ]);
+      const ALLOWED_WRAP_KEYS = new Set(["mode", "claim_key_id", "nonce_b64url", "ciphertext_b64url"]);
+      const ALLOWED_PAYLOAD_KEYS = new Set(["nonce_b64url", "ciphertext_b64url", "aad_b64url", "ciphertext_sha256_b64url"]);
+
+      const textEnc = new TextEncoder();
+      const textDec = new TextDecoder("utf-8", { fatal: true });
+
+      const crockfordMap = new Int8Array(128).fill(-1);
+      for (let i = 0; i < CROCKFORD.length; i++) {
+        const c = CROCKFORD.charCodeAt(i);
+        crockfordMap[c] = i;
+        if (c >= 65 && c <= 90) crockfordMap[c + 32] = i;
+      }
+      crockfordMap["I".charCodeAt(0)] = 1;
+      crockfordMap["i".charCodeAt(0)] = 1;
+      crockfordMap["L".charCodeAt(0)] = 1;
+      crockfordMap["l".charCodeAt(0)] = 1;
+      crockfordMap["O".charCodeAt(0)] = 0;
+      crockfordMap["o".charCodeAt(0)] = 0;
+
+      function getSubtle() {
+        const c = globalThis.crypto;
+        if (!c || !c.subtle) {
+          throw new Error("当前浏览器不支持 Web Crypto API，请使用现代 Chrome / Safari / Firefox / Edge 打开。");
+        }
+        return c.subtle;
+      }
+
+      function constantTimeEqual(a, b) {
+        if (!(a instanceof Uint8Array) || !(b instanceof Uint8Array) || a.length !== b.length) {
+          return false;
+        }
+        let diff = 0;
+        for (let i = 0; i < a.length; i++) diff |= a[i] ^ b[i];
+        return diff === 0;
+      }
+
+      function concatBytes(...arrays) {
+        let total = 0;
+        for (const a of arrays) total += a.length;
+        const out = new Uint8Array(total);
+        let offset = 0;
+        for (const a of arrays) {
+          out.set(a, offset);
+          offset += a.length;
+        }
+        return out;
+      }
+
+      function decodeBase64URLStrict(str) {
+        if (typeof str !== "string" || str.length === 0 || /[^A-Za-z0-9\-_]/.test(str)) {
+          throw new Error("非法的无填充 Base64URL 编码");
+        }
+        const rem = str.length % 4;
+        if (rem === 1) throw new Error("非法的 Base64URL 长度");
+        const lookup = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
+        const vals = new Uint8Array(str.length);
+        for (let i = 0; i < str.length; i++) {
+          const idx = lookup.indexOf(str[i]);
+          if (idx < 0) throw new Error("非法的 Base64URL 字符");
+          vals[i] = idx;
+        }
+        if (rem === 2 && (vals[str.length - 1] & 0x0f) !== 0) {
+          throw new Error("非法的 Base64URL 尾位");
+        }
+        if (rem === 3 && (vals[str.length - 1] & 0x03) !== 0) {
+          throw new Error("非法的 Base64URL 尾位");
+        }
+        const outLen = Math.floor((str.length * 3) / 4);
+        const out = new Uint8Array(outLen);
+        let o = 0;
+        for (let i = 0; i < str.length; i += 4) {
+          const v0 = vals[i];
+          const v1 = vals[i + 1];
+          const v2 = i + 2 < str.length ? vals[i + 2] : 0;
+          const v3 = i + 3 < str.length ? vals[i + 3] : 0;
+          const n = (v0 << 18) | (v1 << 12) | (v2 << 6) | v3;
+          out[o++] = (n >> 16) & 0xff;
+          if (i + 2 < str.length) out[o++] = (n >> 8) & 0xff;
+          if (i + 3 < str.length) out[o++] = n & 0xff;
+        }
+        return out;
+      }
+
+      function bytesToHex(bytes) {
+        let s = "";
+        for (let i = 0; i < bytes.length; i++) {
+          s += bytes[i].toString(16).padStart(2, "0");
+        }
+        return s;
+      }
+
+      function lenPrefix(parts) {
+        let total = 0;
+        for (const p of parts) {
+          if (p.length > 0xffffffff) throw new Error("字段超出长度上限");
+          total += 4 + p.length;
+        }
+        const out = new Uint8Array(total);
+        const view = new DataView(out.buffer);
+        let off = 0;
+        for (const p of parts) {
+          view.setUint32(off, p.length, false);
+          off += 4;
+          out.set(p, off);
+          off += p.length;
+        }
+        return out;
+      }
+
+      function assertValidUnicodeNoLoneSurrogates(s) {
+        for (let i = 0; i < s.length; i++) {
+          const code = s.charCodeAt(i);
+          if (code >= 0xd800 && code <= 0xdbff) {
+            if (i + 1 >= s.length) throw new Error("字符串包含孤立代理项");
+            const next = s.charCodeAt(i + 1);
+            if (next < 0xdc00 || next > 0xdfff) throw new Error("字符串包含孤立代理项");
+            i++;
+          } else if (code >= 0xdc00 && code <= 0xdfff) {
+            throw new Error("字符串包含孤立代理项");
+          }
+        }
+      }
+
+      function isPrintableASCII(s) {
+        for (let i = 0; i < s.length; i++) {
+          const c = s.charCodeAt(i);
+          if (c < 0x20 || c > 0x7e) return false;
+        }
+        return true;
+      }
+
+      function canonicalJSON(value, depth) {
+        const d = depth || 0;
+        if (d > MAX_CANONICAL_DEPTH) throw new Error("JSON 嵌套层数超限");
+        if (value === null) return "null";
+        const t = typeof value;
+        if (t === "boolean") return value ? "true" : "false";
+        if (t === "string") {
+          assertValidUnicodeNoLoneSurrogates(value);
+          return JSON.stringify(value);
+        }
+        if (t === "number") {
+          if (!Number.isSafeInteger(value)) {
+            throw new Error("Canonical JSON 禁止浮点数或超范围整数");
+          }
+          return String(value);
+        }
+        if (Array.isArray(value)) {
+          return "[" + value.map((v) => canonicalJSON(v, d + 1)).join(",") + "]";
+        }
+        if (t === "object") {
+          const keys = Object.keys(value);
+          for (const k of keys) {
+            if (!isPrintableASCII(k)) throw new Error("Canonical JSON 对象键必须为 ASCII");
+          }
+          keys.sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));
+          return "{" + keys.map((k) => JSON.stringify(k) + ":" + canonicalJSON(value[k], d + 1)).join(",") + "}";
+        }
+        throw new Error("不支持的 JSON 类型");
+      }
+
+      function parseJSONStrictNoDupKeys(rawText) {
+        if (typeof rawText !== "string" || !rawText.trim()) {
+          throw new Error("密文包内容为空");
+        }
+        let i = 0;
+        const n = rawText.length;
+        function skipWS() {
+          while (i < n && (rawText[i] === " " || rawText[i] === "\t" || rawText[i] === "\n" || rawText[i] === "\r")) i++;
+        }
+        function scanString() {
+          const start = i;
+          i++; // skip '"'
+          while (i < n) {
+            const ch = rawText[i];
+            if (ch === "\\") {
+              i += 2;
+              continue;
+            }
+            if (ch === '"') {
+              i++;
+              const s = JSON.parse(rawText.slice(start, i));
+              assertValidUnicodeNoLoneSurrogates(s);
+              return s;
+            }
+            i++;
+          }
+          throw new Error("JSON 字符串未闭合");
+        }
+        function scanValue(depth) {
+          if (depth > MAX_CANONICAL_DEPTH) throw new Error("JSON 嵌套层数超限");
+          skipWS();
+          if (i >= n) throw new Error("JSON 意外结束");
+          const ch = rawText[i];
+          if (ch === "{") {
+            i++;
+            skipWS();
+            const seen = new Set();
+            if (i < n && rawText[i] === "}") { i++; return; }
+            while (true) {
+              skipWS();
+              if (rawText[i] !== '"') throw new Error("JSON 对象键必须是字符串");
+              const key = scanString();
+              if (seen.has(key)) throw new Error("密文包格式无效：包含重复 JSON 字段 " + key);
+              seen.add(key);
+              skipWS();
+              if (rawText[i] !== ":") throw new Error("JSON 缺少冒号");
+              i++;
+              scanValue(depth + 1);
+              skipWS();
+              if (rawText[i] === ",") { i++; continue; }
+              if (rawText[i] === "}") { i++; return; }
+              throw new Error("JSON 对象语法错误");
+            }
+          }
+          if (ch === "[") {
+            i++;
+            skipWS();
+            if (i < n && rawText[i] === "]") { i++; return; }
+            while (true) {
+              scanValue(depth + 1);
+              skipWS();
+              if (rawText[i] === ",") { i++; continue; }
+              if (rawText[i] === "]") { i++; return; }
+              throw new Error("JSON 数组语法错误");
+            }
+          }
+          if (ch === '"') { scanString(); return; }
+          if (ch === "-" || (ch >= "0" && ch <= "9")) {
+            const start = i;
+            if (rawText[i] === "-") i++;
+            while (i < n && rawText[i] >= "0" && rawText[i] <= "9") i++;
+            if (i < n && (rawText[i] === "." || rawText[i] === "e" || rawText[i] === "E")) {
+              throw new Error("Canonical JSON 禁止浮点字面量");
+            }
+            if (i === start) throw new Error("JSON 数字非法");
+            return;
+          }
+          if (rawText.startsWith("true", i)) { i += 4; return; }
+          if (rawText.startsWith("false", i)) { i += 5; return; }
+          if (rawText.startsWith("null", i)) { i += 4; return; }
+          throw new Error("JSON 语法错误");
+        }
+        scanValue(0);
+        skipWS();
+        if (i !== n) throw new Error("JSON 存在尾部多余内容");
+        return JSON.parse(rawText);
+      }
+
+      function assertExactKeys(obj, allowedSet, name) {
+        if (!obj || typeof obj !== "object" || Array.isArray(obj)) {
+          throw new Error("密文包格式无效：缺少 " + name + " 对象");
+        }
+        const keys = Object.keys(obj);
+        for (const k of keys) {
+          if (!allowedSet.has(k)) {
+            throw new Error("密文包版本不兼容：包含未知字段 " + name + "." + k);
+          }
+        }
+        for (const req of allowedSet) {
+          if (!Object.prototype.hasOwnProperty.call(obj, req)) {
+            throw new Error("密文包格式无效：缺少必需字段 " + name + "." + req);
+          }
+        }
+      }
+
+      function isValidRFC3339UTC(str) {
+        if (typeof str !== "string") return false;
+        const m = RFC3339_UTC_RE.exec(str);
+        if (!m) return false;
+        const year = Number(m[1]);
+        const month = Number(m[2]);
+        const day = Number(m[3]);
+        const hour = Number(m[4]);
+        const minute = Number(m[5]);
+        const second = Number(m[6]);
+        if (month < 1 || month > 12 || day < 1 || day > 31 || hour > 23 || minute > 59 || second > 59) {
+          return false;
+        }
+        const dt = new Date(Date.UTC(year, month - 1, day, hour, minute, second));
+        return (
+          dt.getUTCFullYear() === year &&
+          dt.getUTCMonth() === month - 1 &&
+          dt.getUTCDate() === day &&
+          dt.getUTCHours() === hour &&
+          dt.getUTCMinutes() === minute &&
+          dt.getUTCSeconds() === second
+        );
+      }
+
+      function sanitizeDownloadFilename(bundleID) {
+        const safe = String(bundleID || "").replace(/[^A-Za-z0-9_-]/g, "").slice(0, 64) || "bundle";
+        return "afterglow-" + safe + ".txt";
+      }
+
+      function crc16CCITT(bytes) {
+        let crc = 0xffff;
+        for (let i = 0; i < bytes.length; i++) {
+          crc ^= bytes[i] << 8;
+          for (let b = 0; b < 8; b++) {
+            crc = (crc & 0x8000) !== 0 ? ((crc << 1) ^ 0x1021) & 0xffff : (crc << 1) & 0xffff;
+          }
+        }
+        return crc;
+      }
+
+      function decodePaperKey(expectedPrefix, formatted) {
+        if (typeof formatted !== "string" || !formatted.trim()) {
+          throw new Error("请输入领取密钥");
+        }
+        if (typeof expectedPrefix !== "string" || !/^[A-Za-z0-9]{1,16}$/.test(expectedPrefix)) {
+          throw new Error("非法密钥前缀");
+        }
+        const normPrefix = expectedPrefix.toUpperCase();
+        const trimmed = formatted.trim();
+        // Reject non-ASCII BEFORE uppercasing (blocks Unicode folding like 'ﬁ'->'FI' or 'ı'->'I')
+        for (let i = 0; i < trimmed.length; i++) {
+          if (trimmed.charCodeAt(i) >= 128) {
+            throw new Error("包含非法非 ASCII 字符，请仅使用英文数字与短横线");
+          }
+        }
+        const upper = trimmed.toUpperCase();
+        const head = normPrefix + "-";
+        if (!upper.startsWith(head)) {
+          throw new Error("密钥前缀不匹配，应以 " + head + " 开头");
+        }
+        const body = upper.slice(head.length);
+        const symbols = [];
+        for (let i = 0; i < body.length; i++) {
+          const ch = body[i];
+          if (ch === "-" || ch === " " || ch === "\t" || ch === "\n" || ch === "\r") continue;
+          const code = ch.charCodeAt(0);
+          if (code >= 128 || crockfordMap[code] < 0) {
+            throw new Error("包含非法字符：" + ch);
+          }
+          symbols.push(crockfordMap[code]);
+        }
+        if (symbols.length !== 55) {
+          throw new Error("密钥字符数应为 55 位（不含前缀和短横线），当前为 " + symbols.length + " 位");
+        }
+        if ((symbols[54] & 0x07) !== 0) {
+          throw new Error("密钥尾部填充位非法，请检查是否抄写错误");
+        }
+        const out = new Uint8Array(34);
+        let acc = 0;
+        let bits = 0;
+        let idx = 0;
+        for (let i = 0; i < symbols.length; i++) {
+          acc = (acc << 5) | symbols[i];
+          bits += 5;
+          if (bits >= 8) {
+            bits -= 8;
+            out[idx++] = (acc >> bits) & 0xff;
+          }
+        }
+        const key = out.slice(0, 32);
+        const gotCRC = (out[32] << 8) | out[33];
+        const crcInput = concatBytes(textEnc.encode(normPrefix + ":"), key);
+        const wantCRC = crc16CCITT(crcInput);
+        crcInput.fill(0);
+        out.fill(0);
+        if (gotCRC !== wantCRC) {
+          key.fill(0);
+          throw new Error("CRC-16 校验失败：纸质卡字符可能抄写有误，请逐组核对");
+        }
+        return key;
+      }
+
+      async function computePublicKeyFingerprint(pubB64URL) {
+        const subtle = getSubtle();
+        const bytes = decodeBase64URLStrict(String(pubB64URL || "").trim());
+        if (bytes.length !== 32) throw new Error("Owner 公钥长度应为 32 字节");
+        const digest = new Uint8Array(await subtle.digest("SHA-256", bytes));
+        return bytesToHex(digest.slice(0, 8));
+      }
+
+      async function computeClaimKeyID(claimKey) {
+        const subtle = getSubtle();
+        const input = concatBytes(textEnc.encode(CLAIM_ID_DOMAIN), claimKey);
+        const digest = new Uint8Array(await subtle.digest("SHA-256", input));
+        return bytesToHex(digest.slice(0, 8));
+      }
+
+      async function hkdfDeriveRawBits(ikm, saltStr, infoStr) {
+        const subtle = getSubtle();
+        const baseKey = await subtle.importKey("raw", ikm, "HKDF", false, ["deriveBits"]);
+        const bits = await subtle.deriveBits(
+          {
+            name: "HKDF",
+            hash: "SHA-256",
+            salt: textEnc.encode(saltStr),
+            info: textEnc.encode(infoStr)
+          },
+          baseKey,
+          256
+        );
+        return new Uint8Array(bits);
+      }
+
+      async function deriveClaimEncKey(claimKey) {
+        const subtle = getSubtle();
+        const baseKey = await subtle.importKey("raw", claimKey, "HKDF", false, ["deriveKey"]);
+        return subtle.deriveKey(
+          {
+            name: "HKDF",
+            hash: "SHA-256",
+            salt: textEnc.encode(HKDF_CLAIM_SALT),
+            info: textEnc.encode(HKDF_CLAIM_INFO)
+          },
+          baseKey,
+          { name: "AES-GCM", length: 256 },
+          false,
+          ["decrypt"]
+        );
+      }
+
+      async function verifyAndDecryptBundle(expectedOwnerPubB64URL, formattedClaimKey, bundleObj) {
+        const subtle = getSubtle();
+        const trimmedPub = String(expectedOwnerPubB64URL || "").trim();
+        if (!trimmedPub) {
+          throw new Error("请先填写纸质应急卡上的 Owner 身份公钥");
+        }
+        assertExactKeys(bundleObj, ALLOWED_BUNDLE_KEYS, "bundle");
+        assertExactKeys(bundleObj.manifest, ALLOWED_MANIFEST_KEYS, "manifest");
+        const m = bundleObj.manifest;
+        assertExactKeys(m.wrapped_dek, ALLOWED_WRAP_KEYS, "wrapped_dek");
+        assertExactKeys(m.payload, ALLOWED_PAYLOAD_KEYS, "payload");
+
+        if (m.schema_version !== SCHEMA_VERSION) {
+          throw new Error("不支持的密文包版本");
+        }
+        if (m.crypto_suite !== CRYPTO_SUITE) {
+          throw new Error("不支持的密码学套件");
+        }
+        if (m.wrapped_dek.mode !== WRAP_MODE) {
+          throw new Error("不支持的密钥包裹模式");
+        }
+        if (
+          typeof m.is_drill !== "boolean" ||
+          !SAFE_ID_RE.test(String(m.bundle_id)) ||
+          !SAFE_ID_RE.test(String(m.release_id)) ||
+          !SAFE_ID_RE.test(String(m.item_id)) ||
+          !SAFE_ID_RE.test(String(m.recipient_id)) ||
+          !Number.isSafeInteger(m.item_version) ||
+          m.item_version <= 0
+        ) {
+          throw new Error("密文包元数据字段缺失或格式非法");
+        }
+        if (typeof m.recipient_label !== "string" || textEnc.encode(m.recipient_label).length > MAX_LABEL_BYTES) {
+          throw new Error("接收人标签超长或类型非法");
+        }
+        assertValidUnicodeNoLoneSurrogates(m.recipient_label);
+        if (!isValidRFC3339UTC(m.created_at)) {
+          throw new Error("密文包时间戳无效（非合法 RFC3339 UTC 秒级时间）");
+        }
+        if (!CLAIM_KEY_ID_RE.test(String(m.wrapped_dek.claim_key_id))) {
+          throw new Error("密文包 claim_key_id 格式非法");
+        }
+
+        const maxB64Len = Math.ceil((MAX_PAYLOAD_CIPHERTEXT_BYTES + 2) / 3) * 4;
+        if (typeof m.payload.ciphertext_b64url !== "string" || m.payload.ciphertext_b64url.length > maxB64Len) {
+          throw new Error("密文载荷超出允许大小上限");
+        }
+
+        const expectedPubBytes = decodeBase64URLStrict(trimmedPub);
+        const bundlePubBytes = decodeBase64URLStrict(String(m.owner_sign_pub_b64url || ""));
+        if (expectedPubBytes.length !== 32 || bundlePubBytes.length !== 32 || !constantTimeEqual(expectedPubBytes, bundlePubBytes)) {
+          throw new Error("安全拦截：密文包中的 Owner 公钥与你纸质应急卡上的公钥不匹配！请警惕伪造交付物。");
+        }
+
+        // STEP 1 (Mandatory): Verify Owner Ed25519 signature BEFORE decoding or hashing payload ciphertext
+        const sigBytes = decodeBase64URLStrict(String(bundleObj.owner_signature_b64url || ""));
+        if (sigBytes.length !== 64) {
+          throw new Error("安全拦截：Owner 签名长度非法");
+        }
+        const signMsg = concatBytes(textEnc.encode(BUNDLE_SIG_DOMAIN), textEnc.encode(canonicalJSON(m)));
+        let pubKeyObj;
+        try {
+          pubKeyObj = await subtle.importKey("raw", expectedPubBytes, { name: "Ed25519" }, false, ["verify"]);
+        } catch (e) {
+          throw new Error("当前浏览器 Web Crypto 尚未支持原生 Ed25519 验签，请升级到新版 Chrome / Edge / Firefox / Safari。");
+        }
+        const sigValid = await subtle.verify("Ed25519", pubKeyObj, sigBytes, signMsg);
+        if (!sigValid) {
+          throw new Error("安全拦截：Owner Ed25519 来源签名验证失败！此密文包可能被篡改或由入侵者伪造。");
+        }
+
+        // STEP 2: Verify payload integrity, lengths, and AAD binding
+        const payloadNonce = decodeBase64URLStrict(m.payload.nonce_b64url);
+        const payloadCT = decodeBase64URLStrict(m.payload.ciphertext_b64url);
+        const payloadAAD = decodeBase64URLStrict(m.payload.aad_b64url);
+        const expectedHash = decodeBase64URLStrict(m.payload.ciphertext_sha256_b64url);
+        if (payloadNonce.length !== 12 || payloadCT.length < 16 || payloadCT.length > MAX_PAYLOAD_CIPHERTEXT_BYTES || expectedHash.length !== 32) {
+          throw new Error("密文结构长度非法");
+        }
+        const expectedPayloadAAD = lenPrefix([
+          textEnc.encode(m.schema_version),
+          textEnc.encode(m.item_id),
+          textEnc.encode(String(m.item_version)),
+          textEnc.encode("payload")
+        ]);
+        if (!constantTimeEqual(payloadAAD, expectedPayloadAAD)) {
+          throw new Error("安全拦截：密文 AAD 与元数据不一致");
+        }
+        const actualHash = new Uint8Array(await subtle.digest("SHA-256", payloadCT));
+        if (!constantTimeEqual(actualHash, expectedHash)) {
+          throw new Error("安全拦截：密文内容 SHA-256 校验失败，文件可能已损坏");
+        }
+
+        // STEP 3: Decode paper ClaimKey, verify fingerprint, unwrap DEK, decrypt payload
+        const claimKey = decodePaperKey(CLAIM_PREFIX, formattedClaimKey);
+        try {
+          const claimKeyID = await computeClaimKeyID(claimKey);
+          if (claimKeyID !== m.wrapped_dek.claim_key_id) {
+            throw new Error("纸质应急卡与密文包不匹配（当前指纹 " + claimKeyID + "，期望 " + m.wrapped_dek.claim_key_id + "）：可能是另一张卡，或抄写错误超过 2 个字符");
+          }
+
+          const wrapNonce = decodeBase64URLStrict(m.wrapped_dek.nonce_b64url);
+          const wrapCT = decodeBase64URLStrict(m.wrapped_dek.ciphertext_b64url);
+          if (wrapNonce.length !== 12 || wrapCT.length !== 48) {
+            throw new Error("包裹密钥结构非法");
+          }
+          const wrapAAD = lenPrefix([
+            textEnc.encode(m.item_id),
+            textEnc.encode(String(m.item_version)),
+            textEnc.encode(m.recipient_id),
+            textEnc.encode(m.wrapped_dek.claim_key_id)
+          ]);
+          const claimEncKey = await deriveClaimEncKey(claimKey);
+          let dekRaw;
+          try {
+            dekRaw = new Uint8Array(
+              await subtle.decrypt({ name: "AES-GCM", iv: wrapNonce, additionalData: wrapAAD }, claimEncKey, wrapCT)
+            );
+          } catch (e) {
+            throw new Error("解包条目密钥失败：请核对纸质应急卡是否正确");
+          }
+          if (dekRaw.length !== 32) {
+            dekRaw.fill(0);
+            throw new Error("解包出的条目密钥长度非法");
+          }
+
+          try {
+            const dekKey = await subtle.importKey("raw", dekRaw, { name: "AES-GCM" }, false, ["decrypt"]);
+            let ptBuf;
+            try {
+              ptBuf = await subtle.decrypt({ name: "AES-GCM", iv: payloadNonce, additionalData: payloadAAD }, dekKey, payloadCT);
+            } catch (e) {
+              throw new Error("正文认证解密失败：密文可能已受损");
+            }
+            return {
+              plaintext: textDec.decode(new Uint8Array(ptBuf)),
+              manifest: m
+            };
+          } finally {
+            dekRaw.fill(0);
+          }
+        } finally {
+          claimKey.fill(0);
+        }
+      }
+
+      // Expose pure crypto core for automated cross-language test harness
+      globalThis.__afterglowDecryptCore = {
+        decodePaperKey,
+        computeClaimKeyID,
+        computePublicKeyFingerprint,
+        hkdfDeriveRawBits,
+        HKDF_CLAIM_SALT,
+        HKDF_CLAIM_INFO,
+        HKDF_REC_SALT,
+        HKDF_REC_AUTH_INFO,
+        HKDF_REC_KEK_INFO,
+        canonicalJSON,
+        parseJSONStrictNoDupKeys,
+        isValidRFC3339UTC,
+        sanitizeDownloadFilename,
+        decodeBase64URLStrict,
+        verifyAndDecryptBundle
+      };
+
+      if (typeof document === "undefined") return;
+
+      const envBanner = document.getElementById("envBanner");
+      const dropzone = document.getElementById("dropzone");
+      const fileInput = document.getElementById("fileInput");
+      const fileLabel = document.getElementById("fileLabel");
+      const emptyFileLabel = fileLabel.textContent;
+      const bundleText = document.getElementById("bundleText");
+      const archivePanel = document.getElementById("archivePanel");
+      const archiveChoice = document.getElementById("archiveChoice");
+      const archiveInfo = document.getElementById("archiveInfo");
+      const extractBtn = document.getElementById("extractBtn");
+      const ownerPubInput = document.getElementById("ownerPubInput");
+      const pubFingerprintHint = document.getElementById("pubFingerprintHint");
+      const claimKeyInput = document.getElementById("claimKeyInput");
+      const checksumHint = document.getElementById("checksumHint");
+      const decryptBtn = document.getElementById("decryptBtn");
+      const clearBtn = document.getElementById("clearBtn");
+      const statusBox = document.getElementById("statusBox");
+      const resultSection = document.getElementById("resultSection");
+      const drillBanner = document.getElementById("drillBanner");
+      const copyDrillBtn = document.getElementById("copyDrillBtn");
+      const copyDrillStatus = document.getElementById("copyDrillStatus");
+      const verification = document.getElementById("verification");
+      const verificationHeading = document.getElementById("verificationHeading");
+      const metaGrid = document.getElementById("metaGrid");
+      const plaintextOut = document.getElementById("plaintextOut");
+      const structuredOut = document.getElementById("structuredOut");
+      const rawDetails = document.getElementById("rawDetails");
+      const rawContent = document.getElementById("rawContent");
+      const printBtn = document.getElementById("printBtn");
+      const downloadBtn = document.getElementById("downloadBtn");
+
+      let lastDecryptedText = "";
+      let lastBundleID = "bundle";
+      let drillRange = null;
+      const seenItemVersions = new Map();
+
+      // Startup browser capability self-check
+      (async function checkEnv() {
+        try {
+          const subtle = getSubtle();
+          await subtle.importKey("raw", new Uint8Array(32), { name: "Ed25519" }, false, ["verify"]);
+        } catch (e) {
+          envBanner.className = "status error";
+          envBanner.textContent = "当前浏览器无法核验签名，请改用新版浏览器打开本地文件。";
+        }
+      })();
+
+      function showStatus(kind, msg) {
+        statusBox.className = "status " + kind;
+        statusBox.textContent = msg;
+      }
+
+      // Keep technical diagnostics in the verifier, and use the paper card's terms here.
+      function formError(err) {
+        const msg = err && err.message || "";
+        if (msg.startsWith("请先填写")) return "请先填写纸卡上的来源公钥。";
+        if (msg.includes("公钥不匹配")) return "来源公钥不匹配，请核对纸卡和密文包，谨防伪造。";
+        if (msg.startsWith("当前浏览器")) return "当前浏览器无法核验签名，请改用新版浏览器打开本地文件。";
+        if (msg.startsWith("安全拦截：Owner")) return "来源签名核验失败，密文包可能已被篡改或伪造。";
+        if (msg.includes("Base64URL")) return "来源公钥或密文包格式有误，请核对原件。";
+        if (msg.includes("AAD") || msg.includes("SHA-256")) return "密文包校验失败，请核对原件是否完整。";
+        if (msg.startsWith("请输入领取密钥")) return "请输入纸卡上的专属访问密钥。";
+        if (msg.startsWith("CRC-16")) return "专属访问密钥校验失败，请逐组核对纸卡。";
+        if (msg.includes("非 ASCII")) return "请只使用英文字母、数字和短横线。";
+        if (msg.startsWith("纸质应急卡与密文包不匹配")) return "纸卡与密文包不匹配，请核对专属访问密钥。";
+        if (/JSON|manifest|claim_key_id|RFC3339|owner_signature/.test(msg)) return "密文包格式有误，请核对文件是否完整。";
+        return msg || "无法拆信，请核对纸卡和密文包。";
+      }
+
+      function clearMetaGrid() {
+        while (metaGrid.firstChild) metaGrid.removeChild(metaGrid.firstChild);
+      }
+
+      function appendMetaItem(label, value) {
+        const div = document.createElement("div");
+        const strong = document.createElement("strong");
+        strong.textContent = label + "：";
+        const span = document.createElement("span");
+        span.textContent = String(value);
+        div.appendChild(strong);
+        div.appendChild(span);
+        metaGrid.appendChild(div);
+      }
+
+      function add(parent, tag, text, className) {
+        const node = document.createElement(tag);
+        if (text != null) node.textContent = String(text);
+        if (className) node.className = className;
+        parent.appendChild(node);
+        return node;
+      }
+
+      // Only a deliberate button press creates a download. Never load or preview a file.
+      function download(blob, name) {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = name;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+
+      function attachmentName(name, index) {
+        const leaf = name.split(/[\\/]/).pop()
+          .replace(/[\x00-\x1f\x7f<>:"|?*\u202a-\u202e\u2066-\u2069]/g, "_")
+          .trim().replace(/^\.+|[. ]+$/g, "");
+        return leaf || "attachment-" + (index + 1);
+      }
+
+      function attachmentBytes(file) {
+        if (!Number.isSafeInteger(file.size) || file.size < 0 || typeof file.data_b64 !== "string") return null;
+        const data = file.data_b64.replace(/\s+/g, "");
+        if (data.length !== 4 * Math.ceil(file.size / 3)) return null;
+        try {
+          const decoded = atob(data);
+          if (decoded.length !== file.size || btoa(decoded) !== data) return null;
+          const bytes = new Uint8Array(decoded.length);
+          for (let i = 0; i < bytes.length; i++) bytes[i] = decoded.charCodeAt(i);
+          return bytes;
+        } catch (_) {
+          return null;
+        }
+      }
+
+      function showAttachments(doc) {
+        add(structuredOut, "h3", doc.title || "附件");
+        if (typeof doc.notes === "string" && doc.notes) add(structuredOut, "p", doc.notes);
+        if (!doc.files.length) return;
+        add(structuredOut, "p", "下载后是明文，请妥善保管。勿运行陌生程序。", "caution");
+        if (doc.files.length > 5) {
+          add(structuredOut, "p", "附件超过 5 件，请查看原文。", "hint-err");
+          return;
+        }
+        doc.files.forEach((file, index) => {
+          const row = add(structuredOut, "div", null, "file-row");
+          const name = attachmentName(file && typeof file.name === "string" ? file.name : "", index);
+          const label = add(row, "div", name);
+          const bytes = file && attachmentBytes(file);
+          if (!bytes) {
+            add(label, "span", " · 文件数据或大小异常，无法下载", "hint-err");
+            return;
+          }
+          add(label, "small", bytes.length.toLocaleString("zh-CN") + " 字节");
+          const button = add(row, "button", "下载", "btn-secondary");
+          button.type = "button";
+          button.setAttribute("aria-label", "下载 " + name);
+          button.addEventListener("click", () => {
+            download(new Blob([bytes], { type: "application/octet-stream" }), name);
+          });
+        });
+      }
+
+      function showChecklist(doc) {
+        add(structuredOut, "h3", doc.title || "交接清单");
+        const fields = doc.sensitive_fields || {};
+        const labels = new Map(Object.entries({
+          institution: "银行或机构", last4: "账号尾号", location_note: "存放位置", secret_hint: "查找提示",
+          service: "服务名称", account_hint: "账号提示", cancel_auto_renew: "需要取消续费", notes: "备注",
+          label: "名称", location: "位置", general_notes: "说明", cleanup_notes: "清理说明",
+          output_subdir: "输出位置", source_path: "文件位置", url: "网页", target_path: "目标位置",
+          instruction: "说明", include_sensitive_fields: "包含私密内容"
+        }));
+        function describe(parent, row) {
+          if (!row || typeof row !== "object") return;
+          const list = add(parent, "dl");
+          for (const [key, value] of Object.entries(row)) {
+            if (value == null || value === "") continue;
+            add(list, "dt", labels.get(key) || key);
+            const text = typeof value === "boolean" ? (value ? "是" : "否")
+              : typeof value === "object" ? JSON.stringify(value) : value;
+            add(list, "dd", text);
+          }
+        }
+        const groups = new Map([["bank_accounts", "资产与银行卡"], ["memberships", "会员与订阅"], ["media_locations", "照片与回忆"]]);
+        const other = [];
+        for (const [key, value] of Object.entries(fields)) {
+          if (!groups.has(key) || !Array.isArray(value)) { other.push([key, value]); continue; }
+          if (!value.length) continue;
+          add(structuredOut, "h4", groups.get(key));
+          for (const row of value) describe(structuredOut, row);
+        }
+        if (other.length) describe(structuredOut, Object.fromEntries(other));
+        const actions = Array.isArray(doc.actions) ? doc.actions : [];
+        if (!actions.length && !doc.summary_for_agent && !doc.disposition) return;
+        const plans = add(structuredOut, "details");
+        add(plans, "summary", "处理安排（仅供查看）");
+        const dispositions = new Map([["HANDOVER", "移交"], ["BACKUP_THEN_HANDOVER", "先备份再移交"],
+          ["DESTROY", "清理"], ["ARCHIVE_LOCAL", "本地归档"]]);
+        const targets = new Map([["HUMAN", "亲友"], ["AGENT", "本机伴侣"], ["BOTH", "亲友和本机伴侣"]]);
+        const kinds = new Map([["handover_package", "生成交接包"], ["media_export", "导出文件"],
+          ["web_backup_snapshot", "网页归档"], ["local_cleanup", "本机清理"], ["agent_cli_task", "本机任务"]]);
+        describe(plans, { "安排": dispositions.get(doc.disposition) || doc.disposition,
+          "交给": targets.get(doc.executor_target) || doc.executor_target, "摘要": doc.summary_for_agent });
+        for (const action of actions) {
+          if (!action || !action.kind) continue;
+          add(plans, "h4", kinds.get(action.kind) || action.kind);
+          if (action.description) add(plans, "p", action.description);
+          describe(plans, action.params);
+        }
+      }
+
+      function renderContent(text) {
+        let doc;
+        if (text.trimStart().startsWith("{")) {
+          try { doc = JSON.parse(text); } catch (_) { /* ordinary text */ }
+        }
+        if (doc && doc.schema === "afterglow.attachment_bundle.v1" && Array.isArray(doc.files)) {
+          showAttachments(doc);
+        } else if (doc && doc.schema === "afterglow.legacy_payload.v1" && typeof doc.category === "string") {
+          showChecklist(doc);
+        } else {
+          plaintextOut.textContent = text;
+          return;
+        }
+        rawDetails.classList.remove("hidden");
+        downloadBtn.textContent = "另存原文";
+      }
+
+      rawDetails.addEventListener("toggle", () => {
+        rawContent.textContent = rawDetails.open ? lastDecryptedText : "";
+      });
+
+      // Match the complete signed rehearsal text generated by Governance.
+      // Keep only the offsets into the original letter, never a second copy.
+      function prepareDrillCopy(manifest, text) {
+        if (!manifest.is_drill || manifest.recipient_id === "sample-family") return;
+        const match = /^AfterGlow · 收信演练\n\n接收人：([^\r\n\u2028\u2029]{1,256})\n核验暗号：(AGDRILL-[A-Za-z0-9_-]{32})\n\n请向发起人回报暗号，勿发送纸卡或密钥。$/.exec(text);
+        if (!match || match[1] !== manifest.recipient_label) return;
+        const start = text.lastIndexOf(match[2]);
+        drillRange = { start, end: start + match[2].length };
+        copyDrillBtn.hidden = false;
+        copyDrillBtn.disabled = false;
+      }
+
+      copyDrillBtn.addEventListener("click", async event => {
+        if (!event.isTrusted || !drillRange || copyDrillBtn.disabled) return;
+        const current = drillRange;
+        const code = lastDecryptedText.slice(current.start, current.end);
+        copyDrillStatus.textContent = "";
+        copyDrillBtn.disabled = true;
+        try {
+          await navigator.clipboard.writeText(code);
+          if (current === drillRange) copyDrillStatus.textContent = "暗号已复制。";
+        } catch (_) {
+          if (current !== drillRange) return;
+          copyDrillStatus.textContent = "请在信中手动复制暗号。";
+          const selection = window.getSelection();
+          const node = plaintextOut.firstChild;
+          if (!selection || !node || node.textContent !== lastDecryptedText) return;
+          const range = document.createRange();
+          range.setStart(node, current.start);
+          range.setEnd(node, current.end);
+          selection.removeAllRanges();
+          selection.addRange(range);
+          if (selection.toString() === code) copyDrillStatus.textContent = "已选中暗号，请手动复制。";
+        } finally {
+          if (current === drillRange) copyDrillBtn.disabled = false;
+        }
+      });
+
+      let fileRead = 0;
+      function invalidateResult() {
+        ++decryptOpGen;
+        resultSection.classList.add("hidden");
+        drillBanner.classList.remove("visible");
+        drillBanner.textContent = "";
+        drillRange = null;
+        copyDrillBtn.hidden = true;
+        copyDrillBtn.disabled = true;
+        copyDrillStatus.textContent = "";
+        verification.open = false;
+        verificationHeading.textContent = "核验详情";
+        clearMetaGrid();
+        plaintextOut.textContent = "";
+        structuredOut.replaceChildren();
+        rawDetails.open = false;
+        rawDetails.classList.add("hidden");
+        rawContent.textContent = "";
+        downloadBtn.textContent = "另存明文";
+        lastDecryptedText = "";
+        lastBundleID = "bundle";
+        statusBox.className = "status";
+        statusBox.textContent = "";
+        decryptBtn.disabled = false;
+      }
+
+      // The archive envelope contains private contact information. Keep only
+      // individual bundles in memory and never export the enclosing row.
+      let archivedBundles = [];
+      function resetArchive() {
+        archivedBundles = [];
+        archivePanel.classList.add("hidden");
+        archiveChoice.replaceChildren();
+        archiveInfo.textContent = "";
+        extractBtn.disabled = true;
+      }
+
+      function archiveEntry(row) {
+        if (!row || !row.signed_bundle) return null;
+        const signed = row.signed_bundle;
+        const m = signed.manifest;
+        try {
+          assertExactKeys(signed, ALLOWED_BUNDLE_KEYS, "bundle");
+          assertExactKeys(m, ALLOWED_MANIFEST_KEYS, "manifest");
+          assertExactKeys(m.wrapped_dek, ALLOWED_WRAP_KEYS, "wrapped_dek");
+          assertExactKeys(m.payload, ALLOWED_PAYLOAD_KEYS, "payload");
+        } catch (_) { return null; }
+        if (m.schema_version !== SCHEMA_VERSION || typeof m.bundle_id !== "string" || !SAFE_ID_RE.test(m.bundle_id) ||
+            typeof m.recipient_label !== "string" || textEnc.encode(m.recipient_label).length > MAX_LABEL_BYTES ||
+            typeof m.wrapped_dek.claim_key_id !== "string" || !CLAIM_KEY_ID_RE.test(m.wrapped_dek.claim_key_id) ||
+            typeof signed.owner_signature_b64url !== "string" || typeof m.payload.ciphertext_b64url !== "string" ||
+            row.bundle_id !== m.bundle_id || row.item_id !== m.item_id || row.item_version !== m.item_version) return null;
+        return signed;
+      }
+
+      function tryArchive(raw) {
+        if (!raw.includes('"bundles"') || !raw.trimEnd().endsWith("}")) return false;
+        const parsed = parseJSONStrictNoDupKeys(raw);
+        if (!parsed || !Array.isArray(parsed.bundles)) return false;
+        if (!parsed.bundles.length) throw new Error("归档里没有密文包。");
+        if (parsed.bundles.length > MAX_ARCHIVE_ENTRIES) throw new Error("归档超过 2,000 份，无法在此载入。");
+        const bundles = parsed.bundles.map(archiveEntry);
+        if (!bundles.some(Boolean)) throw new Error("未找到完整的密文包，请检查归档。");
+        archivedBundles = bundles;
+        bundleText.value = "";
+        const blank = add(archiveChoice, "option", "请选择 · 共 " + bundles.length + " 份");
+        blank.value = "";
+        bundles.forEach((entry, index) => {
+          const m = entry && entry.manifest;
+          const label = m ? m.recipient_label + " · " + m.wrapped_dek.claim_key_id : "条目不完整";
+          const option = add(archiveChoice, "option", (index + 1) + ". " + label);
+          option.value = String(index);
+          option.disabled = !entry;
+        });
+        archiveInfo.textContent = "按纸卡上的密钥编号选择。列表信息尚未核验。";
+        archivePanel.classList.remove("hidden");
+        return true;
+      }
+
+      function selectedBundle() {
+        return archiveChoice.value === "" ? null : archivedBundles[Number(archiveChoice.value)];
+      }
+
+      archiveChoice.addEventListener("change", () => {
+        invalidateResult();
+        const entry = selectedBundle();
+        extractBtn.disabled = !entry;
+        if (!entry) {
+          archiveInfo.textContent = "按纸卡上的密钥编号选择。列表信息尚未核验。";
+          return;
+        }
+        const m = entry.manifest;
+        archiveInfo.textContent = "密钥编号 " + m.wrapped_dek.claim_key_id + " · 单包 " + m.bundle_id.slice(0, 8)
+          + "。列表未经核验，转交前请另行核对收信人。";
+      });
+      extractBtn.addEventListener("click", () => {
+        const entry = selectedBundle();
+        if (!entry) return;
+        const file = new Blob([JSON.stringify(entry)], { type: "application/json" });
+        if (file.size > MAX_BUNDLE_BYTES) {
+          showStatus("error", "所选密文包超过 36 MB，无法用此工具打开。");
+          return;
+        }
+        download(file, "afterglow-" + entry.manifest.bundle_id + ".agbundle.json");
+      });
+
+      function setInput(raw, label) {
+        resetArchive();
+        try {
+          const size = raw.length > MAX_ARCHIVE_BYTES ? raw.length : textEnc.encode(raw).length;
+          if (size > MAX_ARCHIVE_BYTES) {
+            throw new Error("应急归档超过 128 MB 上限。");
+          }
+          if (tryArchive(raw)) {
+            fileLabel.textContent = "已载入应急归档 · 重新选择";
+            document.getElementById("paste").open = false;
+            return;
+          }
+          if (size > MAX_BUNDLE_BYTES) throw new Error("单份密文包超过 36 MB 上限。");
+          fileLabel.textContent = label;
+          if (bundleText.value !== raw) bundleText.value = raw;
+        } catch (err) {
+          bundleText.value = "";
+          fileLabel.textContent = emptyFileLabel;
+          showStatus("error", formError(err));
+        }
+      }
+      function loadFile(file) {
+        if (!file) return;
+        invalidateResult();
+        resetArchive();
+        const readId = ++fileRead;
+        bundleText.value = "";
+        fileInput.value = "";
+        fileLabel.textContent = emptyFileLabel;
+        if (file.size > MAX_ARCHIVE_BYTES) {
+          showStatus("error", "文件过大。单份密文包限 36 MB，应急归档限 128 MB。");
+          return;
+        }
+        const reader = new FileReader();
+        fileLabel.textContent = "正在读取…";
+        reader.onerror = () => {
+          if (readId !== fileRead) return;
+          fileLabel.textContent = "请选择密文包";
+          showStatus("error", "无法读取文件，请重新选择。");
+        };
+        reader.onload = function () {
+          if (readId !== fileRead) return;
+          invalidateResult();
+          document.getElementById("paste").open = false;
+          setInput(String(reader.result || ""), "已载入文件：" + file.name);
+        };
+        reader.readAsText(file, "utf-8");
+      }
+
+      dropzone.addEventListener("click", e => { if (e.target !== fileInput) fileInput.click(); });
+      dropzone.addEventListener("keydown", e => {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); fileInput.click(); }
+      });
+      bundleText.addEventListener("input", () => {
+        // Import clears this field. Some browsers emit another empty input
+        // during the same paste operation when the field also loses focus.
+        if (!bundleText.value && archivedBundles.length) return;
+        ++fileRead;
+        invalidateResult();
+        setInput(bundleText.value, bundleText.value ? "已使用粘贴内容" : emptyFileLabel);
+      });
+      claimKeyInput.addEventListener("input", invalidateResult);
+      ownerPubInput.addEventListener("input", invalidateResult);
+      fileInput.addEventListener("change", () => loadFile(fileInput.files[0]));
+      dropzone.addEventListener("dragover", (e) => { e.preventDefault(); });
+      dropzone.addEventListener("drop", (e) => {
+        e.preventDefault();
+        if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) {
+          loadFile(e.dataTransfer.files[0]);
+        }
+      });
+
+      ownerPubInput.addEventListener("input", async () => {
+        const v = ownerPubInput.value.trim();
+        if (!v) {
+          pubFingerprintHint.textContent = "请核对纸卡上的短码。";
+          pubFingerprintHint.className = "hint";
+          return;
+        }
+        try {
+          const fp = await computePublicKeyFingerprint(v);
+          if (v !== ownerPubInput.value.trim()) return;
+          pubFingerprintHint.textContent = "核对短码 " + fp;
+          pubFingerprintHint.className = "hint hint-ok";
+        } catch (e) {
+          if (v !== ownerPubInput.value.trim()) return;
+          pubFingerprintHint.textContent = "请检查来源公钥是否完整。";
+          pubFingerprintHint.className = "hint hint-err";
+        }
+      });
+
+      claimKeyInput.addEventListener("input", () => {
+        const val = claimKeyInput.value.trim();
+        if (!val) {
+          checksumHint.textContent = "请逐组输入，勿转发密钥。";
+          checksumHint.className = "hint";
+          return;
+        }
+        try {
+          const k = decodePaperKey(CLAIM_PREFIX, val);
+          k.fill(0);
+          checksumHint.textContent = "密钥格式正确。";
+          checksumHint.className = "hint hint-ok";
+        } catch (err) {
+          checksumHint.textContent = formError(err);
+          checksumHint.className = "hint hint-err";
+        }
+      });
+
+      let decryptOpGen = 0;
+
+      decryptBtn.addEventListener("click", async () => {
+        invalidateResult();
+        const opGen = decryptOpGen;
+        decryptBtn.disabled = true;
+
+        const entry = selectedBundle();
+        const rawText = entry ? JSON.stringify(entry) : bundleText.value.trim();
+        if (!rawText) {
+          decryptBtn.disabled = false;
+          showStatus("error", archivedBundles.length ? "请先在归档中选择单包。" : "请先载入或粘贴 .agbundle.json 密文包。");
+          return;
+        }
+        if (new TextEncoder().encode(rawText).byteLength > MAX_BUNDLE_BYTES) {
+          decryptBtn.disabled = false;
+          showStatus("error", "密文包文本超出 36 MB 上限。");
+          return;
+        }
+
+        let parsed;
+        try {
+          parsed = parseJSONStrictNoDupKeys(rawText);
+        } catch (e) {
+          decryptBtn.disabled = false;
+          showStatus("error", formError(e));
+          return;
+        }
+
+        try {
+          const out = await verifyAndDecryptBundle(ownerPubInput.value, claimKeyInput.value, parsed);
+          if (opGen !== decryptOpGen) return;
+          const prevVer = seenItemVersions.get(out.manifest.item_id);
+          const downgradeWarn = prevVer !== undefined && out.manifest.item_version < prevVer;
+          if (prevVer === undefined || out.manifest.item_version > prevVer) {
+            seenItemVersions.set(out.manifest.item_id, out.manifest.item_version);
+          }
+
+          if (out.manifest.is_drill) {
+            drillBanner.textContent = out.manifest.recipient_id === "sample-family" ? "本机样信，无需回报暗号。"
+              : "仅供演练，只向发起人回报暗号，勿转发密钥。";
+            drillBanner.classList.add("visible");
+          }
+          verificationHeading.textContent = "给" + out.manifest.recipient_label + " · 核验详情" + (downgradeWarn ? " · 有更新版本" : "");
+          verification.open = downgradeWarn;
+          appendMetaItem("来源签名", "Ed25519 核验通过");
+          appendMetaItem("模式", out.manifest.is_drill ? "演练" : "正式信件");
+          appendMetaItem("条目版本", "v" + out.manifest.item_version + (downgradeWarn ? "（注意：低于本会话此前已见版本 v" + prevVer + "）" : ""));
+          appendMetaItem("签发时间", out.manifest.created_at);
+          appendMetaItem("密文包编号", out.manifest.bundle_id);
+          renderContent(out.plaintext);
+          lastDecryptedText = out.plaintext;
+          lastBundleID = out.manifest.bundle_id;
+          prepareDrillCopy(out.manifest, out.plaintext);
+          resultSection.classList.remove("hidden");
+          showStatus("ok", "来源签名已核对。");
+        } catch (err) {
+          if (opGen !== decryptOpGen) return;
+          invalidateResult();
+          showStatus("error", formError(err));
+        } finally {
+          if (opGen === decryptOpGen) {
+            decryptBtn.disabled = false;
+          }
+        }
+      });
+
+      clearBtn.addEventListener("click", () => {
+        ++fileRead;
+        invalidateResult();
+        resetArchive();
+        fileInput.value = "";
+        document.getElementById("paste").open = false;
+        seenItemVersions.clear();
+        bundleText.value = "";
+        ownerPubInput.value = "";
+        claimKeyInput.value = "";
+        fileLabel.textContent = emptyFileLabel;
+        pubFingerprintHint.textContent = "请核对纸卡上的短码。";
+        pubFingerprintHint.className = "hint";
+        checksumHint.textContent = "请逐组输入，勿转发密钥。";
+        checksumHint.className = "hint";
+      });
+
+      printBtn.addEventListener("click", () => window.print());
+      downloadBtn.addEventListener("click", () => {
+        if (!lastDecryptedText) return;
+        const blob = new Blob([lastDecryptedText], { type: "text/plain;charset=utf-8" });
+        download(blob, sanitizeDownloadFilename(lastBundleID));
+      });
+    })();
+  </script>
+</body>
+</html>

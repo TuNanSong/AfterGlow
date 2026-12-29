@@ -1,0 +1,1 @@
+@media screen and (height<=540px){.print-modal-panel:has(.setup-card-sheet){overscroll-behavior:contain;display:block;overflow-y:auto}.print-modal-body:has(.setup-card-sheet){overflow:visible}}

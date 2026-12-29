@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 102 80" fill="none">
+<defs>
+<linearGradient id="vs-book-rust" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#b86639"/><stop offset="0.5" stop-color="#943927"/><stop offset="1" stop-color="#82301c"/></linearGradient>
+<linearGradient id="vs-book-linen" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#9baaa1"/><stop offset="0.5" stop-color="#85978d"/><stop offset="1" stop-color="#6a7f77"/></linearGradient>
+<linearGradient id="vs-book-leather" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#81948c"/><stop offset="0.3333333333333333" stop-color="#445f56"/><stop offset="0.6666666666666666" stop-color="#829087"/><stop offset="1" stop-color="#71847b"/></linearGradient>
+<linearGradient id="vs-book-foil" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#fff4b8"/><stop offset="0.3333333333333333" stop-color="#cab16a"/><stop offset="0.6666666666666666" stop-color="#fff3c0"/><stop offset="1" stop-color="#bfa15f"/></linearGradient>
+<linearGradient id="vs-book-sheets" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#e6d6b4"/><stop offset="0.5" stop-color="#fff4d6"/><stop offset="1" stop-color="#dfcda8"/></linearGradient>
+<filter id="vs-book-noise" x="0%" y="0%" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".84" numOctaves="3" seed="19" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+<filter id="vs-book-slip" x="-50%" y="-50%" width="210%" height="240%"><feDropShadow dx="0" dy="2.8" stdDeviation="3.2" flood-color="#654825" flood-opacity=".16"/><feDropShadow dx="0" dy=".8" stdDeviation=".48" flood-color="#4a3113" flood-opacity=".12"/></filter>
+<pattern id="vs-book-grain" patternUnits="userSpaceOnUse" width="58" height="58"><rect width="58" height="58" filter="url(#vs-book-noise)" opacity=".19"/></pattern>
+<pattern id="vs-book-lin" patternUnits="userSpaceOnUse" width="1.2" height="1.55"><path d="M0 0h1.2M0 0v1.55" fill="none" stroke="#fff6d5" stroke-opacity=".18" stroke-width=".45"/></pattern>
+</defs>
+<g transform="rotate(-6 52 40)" filter="url(#vs-book-slip)">
+<rect x="25" y="10" width="51" height="62" rx="2" fill="url(#vs-book-leather)"/>
+<rect x="26" y="8" width="49" height="61" rx="2" fill="url(#vs-book-sheets)"/>
+<path d="M27 66H74" stroke="#907960" stroke-width="0.4" opacity="0.58" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M27 67.3H74" stroke="#907960" stroke-width="0.4" opacity="0.58" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M27 68.6H74" stroke="#907960" stroke-width="0.4" opacity="0.58" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="24" y="6" width="51" height="59" rx="2" fill="url(#vs-book-linen)"/>
+<rect x="24" y="6" width="51" height="59" rx="2" fill="url(#vs-book-lin)"/>
+<rect x="24" y="6" width="5" height="59" rx="1" fill="url(#vs-book-leather)"/>
+<rect x="24" y="6" width="51" height="59" rx="1" fill="url(#vs-book-grain)"/>
+<rect x="31" y="6" width="0.8" height="59" rx="0" fill="url(#vs-book-leather)"/>
+<rect x="66" y="6" width="2.4" height="60" rx="0" fill="url(#vs-book-leather)"/>
+<path d="M33 13H63V55H33Z" stroke="url(#vs-book-foil)" stroke-width="0.7" opacity="0.88" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(48 34) scale(1.1)"><path d="M-3 7Q-2 5 0 0T3-7M-1 3L-4 0M1-2L-1-6M0 1L5-2" stroke="#efdeb0" stroke-width="1.05" opacity="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M-1 2Q-6 2-5-3Q-2-2-1 2M.6-1Q-3-4-1-7Q2-4 .6-1M-2 5Q0 1 4 2Q3 6-2 5M1.4-3Q.5-7 5-8Q5-4 1.4-3M1 0Q3-4 6-4Q6-1 1 0" fill="#efdeb0"/></g>
+<path d="M54 66H59V76L56.5 73.5L54 76Z" fill="url(#vs-book-rust)"/>
+</g>
+</svg>

@@ -1,0 +1,121 @@
+.ag-welcome {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden auto;
+  scrollbar-width: none;
+  overscroll-behavior: contain;
+  background: var(--paper);
+  text-align: center;
+  color: var(--color-ink);
+  outline: none;
+  isolation: isolate;
+  transition: opacity 180ms ease-out;
+}
+.ag-welcome[data-leaving] { opacity: 0; }
+.welcome-masthead, .welcome-body { position: relative; z-index: 1; }
+.welcome-masthead {
+  width: 100%;
+  max-width: 1120px;
+  margin-inline: auto;
+  padding: max(24px, env(safe-area-inset-top)) 32px 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.welcome-body {
+  width: 100%;
+  margin: auto;
+  max-width: 640px;
+  padding: clamp(24px, 5svh, 54px) 20px max(64px, 10svh, env(safe-area-inset-bottom));
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  flex: none;
+}
+.welcome-body h1 {
+  font-size: clamp(34px, 5.45svh, 46px);
+  font-weight: 550;
+  line-height: 1.31;
+  letter-spacing: .11em;
+  padding-inline-start: .11em;
+  margin: clamp(20px, 3.9svh, 36px) 0 0;
+}
+.welcome-body p {
+  margin-top: clamp(10px, 1.65svh, 16px);
+  font-size: 15px;
+  line-height: 1.85;
+  color: var(--color-ink-secondary);
+  text-wrap: balance;
+  padding-inline-start: .52em;
+}
+.welcome-actions {
+  margin-top: clamp(24px, 4.1svh, 38px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: min(100%, 212px);
+}
+.welcome-actions > button {
+  width: 100%;
+  min-height: 50px;
+  padding-inline: 18px;
+  font-size: 16px;
+  font-weight: 550;
+  letter-spacing: .04em;
+  border-radius: 10px;
+}
+.welcome-actions > a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding-inline: 18px;
+  border-radius: var(--radius-control);
+  color: var(--color-ink-muted);
+  font-size: 13.5px;
+  line-height: 1.5;
+  text-underline-offset: 4px;
+  transition: color .16s ease;
+}
+.welcome-actions > a:hover {
+  color: var(--color-ink);
+  text-decoration: underline;
+}
+.welcome-actions > :focus-visible { outline: 2px solid var(--color-warm-text); outline-offset: 4px; }
+@keyframes welcomeArrive {
+  from { opacity: .28; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .welcome-body h1, .welcome-body p { animation: welcomeArrive 440ms var(--ease-out-quint) both; }
+  .welcome-actions > a:active { transform: scale(.98); }
+}
+@media (max-width: 639px) {
+  .welcome-masthead { padding: max(22px, env(safe-area-inset-top)) 20px 0; }
+  .welcome-body h1 { font-size: clamp(30px, 9.6vw, 38px); }
+  .welcome-body p { font-size: clamp(13px, 3.62vw, 15px); }
+  .welcome-actions { max-width: 204px; }
+  .welcome-actions > button { min-height: 48px; }
+}
+@media (max-height: 535px) {
+  .welcome-masthead { padding-top: max(12px,env(safe-area-inset-top)); }
+  .welcome-body { padding-block: 12px max(24px, env(safe-area-inset-bottom)); }
+  .welcome-body h1 { font-size: 30px; margin-top: 12px; }
+  .welcome-body p { font-size: 13px; margin-top: 6px; }
+  .welcome-actions { margin-top: 16px; }
+}
+@media (max-height: 440px) {
+  .welcome-body > div:first-child { zoom: .72; }
+  .welcome-actions { margin-top: 12px; gap: 0; }
+  .welcome-actions > button { min-height: 46px; padding-block: 10px; }
+}
+@media (max-height: 390px) and (orientation: landscape) {
+  .welcome-masthead { position: absolute; width: auto; padding-inline: 20px; }
+  .welcome-body { padding-block: 8px max(8px, env(safe-area-inset-bottom)); }
+  .welcome-body h1 { margin-top: 8px; font-size: 27px; }
+  .welcome-body p { margin-top: 4px; }
+}

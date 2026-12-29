@@ -1,0 +1,126 @@
+name: Afterglow CI
+
+on:
+  push:
+    branches: [main, "feat/**"]
+  pull_request:
+    branches: [main]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  frontend-and-backend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.26"
+          cache-dependency-path: backend/go.sum
+      - name: Install frontend dependencies & audit
+        working-directory: frontend
+        run: |
+          npm ci
+          npm audit --audit-level=high
+      - name: Check web request methods and paths against Go handlers
+        working-directory: frontend
+        run: npm run check:routes
+      - name: Run frontend Vitest crypto & utility tests
+        working-directory: frontend
+        run: npm test
+      - name: Type-check, build frontend & embed into Go webui
+        run: |
+          cd frontend && npm run build
+          cd ..
+          rm -rf backend/internal/webui/dist
+          cp -r frontend/dist backend/internal/webui/dist
+      - name: Check gofmt & go vet
+        working-directory: backend
+        run: |
+          unformatted=$(gofmt -l ./internal ./cmd)
+          if [ -n "$unformatted" ]; then
+            echo "Unformatted files: $unformatted"
+            exit 1
+          fi
+          go vet ./...
+      - name: Run Go unit, race, embedded UI, and cross-language Web Crypto tests
+        working-directory: backend
+        run: go test -race -v ./...
+      - name: Build all binaries (server, mcp, companion)
+        working-directory: backend
+        run: |
+          mkdir -p bin
+          CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o ./bin/afterglow ./cmd/afterglow
+          CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o ./bin/afterglow-mcp ./cmd/afterglow-mcp
+          CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o ./bin/afterglow-companion ./cmd/afterglow-companion
+      - name: Run Go fuzz smoke tests
+        working-directory: backend
+        run: |
+          go test ./internal/crypto -fuzz=FuzzDecodePaperKey -fuzztime=3s
+          go test ./internal/crypto -fuzz=FuzzParseAndVerifyBundle -fuzztime=3s
+
+      - name: Verify backup & restore CLI round-trip
+        run: |
+          TMP_DRILL="$(mktemp -d)"
+          AFTERGLOW_ADDR=127.0.0.1:18091 AFTERGLOW_DB_PATH="$TMP_DRILL/src.db" AFTERGLOW_DEBUG_WORKBENCH=true ./backend/bin/afterglow > "$TMP_DRILL/srv.log" 2>&1 &
+          DRILL_PID=$!
+          for _ in $(seq 1 30); do
+            curl -fsS http://127.0.0.1:18091/healthz >/dev/null 2>&1 && break
+            sleep 0.2
+          done
+          kill $DRILL_PID 2>/dev/null || true
+          wait $DRILL_PID 2>/dev/null || true
+          install -m 600 /dev/null "$TMP_DRILL/backup.pass"
+          printf '%s\n' "ci-backup-passphrase-2026-secure" > "$TMP_DRILL/backup.pass"
+          ALLOW_UNINITIALIZED_BACKUP=true AFTERGLOW_CONTAINER=none AFTERGLOW_DB_PATH="$TMP_DRILL/src.db" AFTERGLOW_BIN=./backend/bin/afterglow \
+            BACKUP_DIR="$TMP_DRILL/backups" AFTERGLOW_BACKUP_PASSPHRASE_FILE="$TMP_DRILL/backup.pass" \
+            bash deploy/backup-sqlite.sh
+          ENC="$(ls "$TMP_DRILL"/backups/afterglow-*.agbak | head -n 1)"
+          ALLOW_UNINITIALIZED_BACKUP=true AFTERGLOW_BIN=./backend/bin/afterglow AFTERGLOW_BACKUP_PASSPHRASE_FILE="$TMP_DRILL/backup.pass" \
+            bash deploy/restore-drill.sh "$ENC"
+          rm -rf "$TMP_DRILL"
+
+      - name: Run Playwright E2E smoke & mobile viewport tests
+        run: |
+          TMP_E2E="$(mktemp -d)"
+          AFTERGLOW_ADDR=127.0.0.1:18090 AFTERGLOW_DB_PATH="$TMP_E2E/e2e.db" AFTERGLOW_DEBUG_WORKBENCH=true ./backend/bin/afterglow > "$TMP_E2E/server.log" 2>&1 &
+          SERVER_PID=$!
+          trap 'kill $SERVER_PID 2>/dev/null || true; rm -rf "$TMP_E2E"' EXIT
+          for _ in $(seq 1 20); do
+            curl -fsS http://127.0.0.1:18090/healthz >/dev/null 2>&1 && break
+            sleep 0.5
+          done
+          mkdir -p "$TMP_E2E/runner"
+          cp frontend/e2e/*.spec.mjs "$TMP_E2E/runner/"
+          export AFTERGLOW_TEST_BIN="$PWD/backend/bin/afterglow"
+          (
+            cd "$TMP_E2E/runner"
+            npm init -y >/dev/null 2>&1
+            npm install --no-audit --no-fund @playwright/test@1.51.1
+            npx playwright install chromium --with-deps
+            BASE_URL=http://127.0.0.1:18090 npx playwright test smoke.spec.mjs
+            AG_TEST_MAIL=debug npx playwright test owner.spec.mjs --workers=1
+            AG_TEST_MAIL=smtp npx playwright test owner.spec.mjs --workers=1
+          )
+
+  deploy-validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate shell scripts & Docker Compose configurations
+        run: |
+          make deploy-validate
+      - name: Verify production Docker image build
+        run: docker build -f deploy/Dockerfile -t afterglow:ci .

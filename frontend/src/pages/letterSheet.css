@@ -1,0 +1,329 @@
+/* The letter ends before controls for format and delivery. One scroll surface
+   and the same text measure in the draft, local proof and saved letter. */
+#vault-editor-form[hidden] { display: none; }
+.letter-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(92px, 16vw, 132px);
+  align-items: center;
+  gap: 16px;
+}
+.letter-head > div { min-width: 0; }
+.letter-head:not(:has(.letter-postage)) { grid-template-columns: minmax(0,1fr); }
+.letter-postage {
+  display: block;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+  user-select: none;
+}
+.letter-head h3 {
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: .02em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.letter-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 3px 16px;
+  margin-top: 9px;
+  color: var(--color-warm-text);
+  line-height: 1.65;
+  font-size: 14px;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+.letter-identity, .letter-names { min-width: 0; max-width: 100%; }
+.letter-pair {
+  display: inline-grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: .6em;
+  align-items: baseline;
+  min-width: 0;
+  max-width: 100%;
+}
+.letter-pair > span { display: grid; min-width: 0; gap: 6px; }
+.letter-question { min-width: 0; overflow-wrap: anywhere; }
+.letter-question bdi { margin-inline: .16em; font-weight: 600; }
+.letter-date, .letter-contact {
+  color: var(--color-ink-muted);
+  font-size: 13px;
+  font-weight: 400;
+}
+.letter-date { font-variant-numeric: tabular-nums; }
+.letter-contact { display: inline-block; max-width: 100%; margin-inline-start: 10px; }
+.letter-names summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 44px;
+  cursor: pointer;
+  list-style: none;
+}
+.letter-names summary::-webkit-details-marker { display: none; }
+.letter-names[open] summary svg { transform: rotate(180deg); }
+.letter-names .letter-identity { display: block; padding-bottom: 5px; }
+.letter-page .vault-reading, .letter-writing .vault-manuscript {
+  margin: 28px 0 0;
+  text-align: start;
+}
+.letter-page ::selection, .letter-writing ::selection { color: #332111; background: #f5ddbc; }
+@media screen {
+  .vault-reader .letter-page[data-large=true] .vault-reading,
+  .vault-editor-fields[data-large=true] .letter-writing textarea.vault-letter-body {
+    font-size: 23px;
+    line-height: 41px;
+  }
+  .print-modal-panel:has(.vault-editor-fields .letter-writing, .vault-reader [data-letter-page]) {
+    --paper-sheet: #fffdf8;
+    --folio-edge: clamp(30px, 7vw, 68px);
+  }
+  .print-modal-panel:has(.vault-editor-fields .letter-writing, .vault-reader [data-letter-page]) .print-modal-body {
+    overflow-anchor: none;
+    overscroll-behavior-y: contain;
+  }
+  .print-modal-panel:has(form:not([hidden]) .letter-writing) > .print-modal-body {
+    background-color: var(--paper);
+    padding-top: 0;
+  }
+  .print-modal-panel:has(.letter-writing) > .no-print:has(.vault-editor-footer) {
+    padding: 12px 22px 10px;
+  }
+  .vault-editor-fields[data-mode=text] .letter-writing {
+    margin-inline: calc(-1 * var(--folio-edge));
+    padding: 5px var(--folio-edge) 26px;
+    background: var(--paper-sheet);
+    box-shadow: 0 12px 18px -18px rgb(79 50 24 / .25);
+  }
+  .letter-writing .vault-editor-subject input.input { font-weight: 600; }
+  .letter-writing .vault-editor-subject input.input:focus { caret-color: var(--color-warm-text); }
+  .letter-writing .vault-editor-subject input.input::placeholder, .letter-writing textarea::placeholder {
+    color: var(--color-ink-muted);
+    opacity: 1;
+  }
+  .letter-writing .vault-editor-subject input.input:focus::placeholder { color: #6e5c46; }
+  .letter-writing .vault-manuscript textarea.vault-letter-body {
+    --letter-height: clamp(290px, 41dvh, 440px);
+    min-height: var(--letter-height);
+    color: #30281e;
+  }
+  .vault-reader .letter-page .vault-reading {
+    padding: 0 0 12px;
+    color: #30281e;
+  }
+  .vault-editor-fields[data-mode=text] .vault-editor-tools {
+    margin-top: 2px;
+    margin-bottom: 10px;
+  }
+  .vault-editor-fields[data-mode=text] .vault-editor-tools button[aria-pressed=true] { background: #ebe5db; }
+  .vault-editor-fields[data-mode=text] .letter-delivery > div:first-child { font-size: 15px; }
+  .print-modal-panel:has(.vault-reader > .letter-page) > .print-modal-body { padding-top: 32px; }
+  .print-modal-panel:has(.vault-reader.letter-trial) > .print-modal-body {
+    padding-block: 0;
+    background: var(--paper-sheet);
+  }
+  .letter-trial {
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
+    outline: none;
+  }
+  .letter-trial-tools {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    padding: 12px 0;
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 1;
+    text-align: center;
+    background: var(--paper-sheet);
+    color: var(--color-ink-secondary);
+    font-size: 14px;
+  }
+  .letter-trial-tools > span { font-weight: 500; }
+  .letter-trial-tools > button:first-child { justify-self: start; margin-inline-start: -8px; }
+  .letter-trial-tools .letter-size { justify-self: end; margin-inline-end: -8px; }
+  .letter-trial-tools > button, .letter-trial-after button, .letter-try,
+  .letter-edit-selection button, .letter-caution {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+    gap: 6px;
+    padding: 0 8px;
+    border-radius: var(--radius-control);
+    color: var(--color-ink-secondary);
+    font-size: 14px;
+    cursor: pointer;
+  }
+  .letter-try { padding-inline: 13px; font-weight: 500; }
+  .letter-try:disabled { cursor: wait; opacity: .55; }
+  .letter-trial-after {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 2px 16px;
+    flex-wrap: wrap;
+    margin-top: auto;
+    padding-block: 28px max(20px, env(safe-area-inset-bottom));
+    color: var(--color-ink-muted);
+    font-size: 13px;
+    line-height: 1.7;
+  }
+  .letter-trial-after button { margin-inline-start: -8px; margin-inline-end: -8px; color: var(--color-warm-text); }
+  .letter-trial-tools, .letter-trial-after, .letter-edit-selection { user-select: none; }
+  .letter-edit-selection:empty { display: none; }
+  .letter-edit-selection:not(:empty) {
+    margin-top: auto;
+    display: grid;
+    place-items: center;
+    min-height: calc(56px + env(safe-area-inset-bottom));
+    padding-bottom: env(safe-area-inset-bottom);
+    position: sticky;
+    bottom: 0;
+    color: var(--color-ink-muted);
+    font-size: 13px;
+    background: var(--paper-sheet);
+  }
+  .letter-edit-selection button { color: white; background: var(--color-cta); padding-inline: 20px; }
+  .letter-caution {
+    width: 100%;
+    margin-top: 18px;
+    background: var(--color-warm-soft);
+    color: var(--color-warm-text);
+    justify-content: space-between;
+    text-align: start;
+    line-height: 1.65;
+    padding: 11px 15px;
+  }
+  .letter-caution span:last-child { display: inline-flex; align-items: center; flex: none; font-weight: 500; }
+  .letter-trial .letter-page { margin-top: 5px; flex: 1 0 auto; }
+  .letter-trial :is(.letter-trial-tools, .letter-trial-after, .letter-edit-selection) { flex-shrink: 0; }
+  .letter-page .vault-reading, .letter-writing textarea.vault-letter-body { text-wrap-style: pretty; }
+  .letter-size[aria-pressed=true], .vault-reader-actions .letter-size[aria-pressed=true] {
+    background: var(--paper-inset);
+    color: var(--color-warm-text);
+  }
+  @media (hover:hover) {
+    .letter-trial-tools button:hover, .letter-trial-after button:hover, .letter-try:enabled:hover {
+      color: var(--color-ink);
+      background: var(--paper-inset);
+    }
+    .letter-edit-selection button:hover { background: var(--color-cta-hover); }
+    .letter-caution:hover { background: #faead6; }
+  }
+  @media (prefers-reduced-motion:no-preference) {
+    .letter-trial .letter-page { animation: letter-proof-in .26s var(--ease-out-quint); }
+    @keyframes letter-proof-in {
+      from { opacity: .72; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  }
+}
+@media screen and (max-width:639px) {
+  .print-modal-panel:has(.vault-editor-fields .letter-writing, .vault-reader [data-letter-page]) { --folio-edge: 22px; }
+  .print-modal-panel:has(.letter-writing) > .no-print:has(.vault-editor-footer) { padding: 9px 12px 6px; }
+  .print-modal-panel:has(.letter-page) > .print-modal-body:not(:has(.letter-trial)) { padding-top: 26px; }
+  .letter-head { grid-template-columns: minmax(0, 1fr) 85px; gap: 8px; }
+  .letter-head h3 { font-size: 24px; }
+  .letter-meta { gap: 3px 12px; margin-top: 5px; }
+  .letter-contact { display: block; margin-inline-start: 0; }
+  .letter-writing .vault-editor-subject > p { text-wrap: pretty; }
+  .letter-writing .vault-manuscript textarea.vault-letter-body { --letter-height: clamp(228px, 37dvh, 340px); }
+  .letter-page .vault-reading, .letter-writing .vault-manuscript { margin-top: 21px; }
+  .letter-trial-tools { padding: 9px 0 6px; }
+  .letter-try { padding-inline: 10px; }
+  .vault-save-actions:has(.vault-paper-title) { gap: 4px; }
+  .vault-save-actions:has(.vault-paper-title) button:first-child { padding-inline: 9px; }
+  .letter-trial-after { padding-block: 20px max(12px, env(safe-area-inset-bottom)); }
+  .letter-trial-after span { max-width: 100%; }
+  .letter-starter:has(span) { min-height: 72px; }
+  .vault-reader-actions:has(.letter-size) { gap: clamp(4px, 2.4vw, 13px); }
+  .vault-reader-actions:has(.letter-size) button { gap: 5px; }
+}
+@media screen and (max-width:359px) {
+  .print-modal-panel:has(.vault-editor-fields .letter-writing, .vault-reader [data-letter-page]) { --folio-edge: 16px; }
+  .print-modal-panel:has(.letter-writing) > .no-print:has(.vault-editor-footer) { padding-inline: 8px; }
+  .letter-head { grid-template-columns: minmax(0, 1fr) 72px; gap: 5px; }
+  .letter-writing .vault-editor-subject input.input { font-size: 22px; }
+  .vault-reader-actions:has(.letter-size) button { min-width: 44px; padding-inline: 4px; }
+  .vault-reader-actions:has(.letter-size) button:last-child { padding-inline: 8px; }
+  .letter-try { padding-inline: 7px; }
+}
+@media screen and (max-height:480px) {
+  .letter-writing .vault-manuscript { margin-top: 14px; }
+  .letter-trial-tools { padding-block: 2px; }
+  .letter-edit-selection:not(:empty) { min-height: 44px; }
+}
+@media print {
+  .letter-trial-tools, .letter-trial-after, .letter-edit-selection, .letter-caution { display: none; }
+}
+
+/* Suggestions live outside the editable control and disappear on input. */
+.letter-starter {
+  display: grid;
+  grid-template-columns: max-content;
+  align-items: center;
+  margin: 0 -6px -12px;
+  color: var(--color-ink-secondary);
+}
+.letter-starter:has(span) { grid-template-columns: minmax(0, 1fr) max-content 44px; }
+.letter-starter span {
+  text-wrap: pretty;
+  padding: 8px 6px;
+  line-height: 1.75;
+  font-size: 16px;
+}
+.letter-starter button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  gap: 7px;
+  padding: 0 7px;
+  border-radius: var(--radius-control);
+  font-size: 13px;
+  color: var(--color-warm-text);
+  cursor: pointer;
+}
+.letter-starter button[aria-label] { color: var(--color-ink-muted); }
+@media (hover:hover) {
+  .letter-starter button:hover { background: var(--paper-inset); }
+}
+@media screen {
+  .letter-writing:has(.letter-starter) .vault-manuscript textarea.vault-letter-body {
+    min-height: calc(var(--letter-height) - 32px);
+  }
+  .vault-editor-footer .letter-caution {
+    order: 1;
+    margin: 0;
+    padding: 6px 11px;
+  }
+  /* The fixed controls leave room for both names. The proof shows the
+     full names without clipping and the chooser keeps the full address. */
+  .vault-editor-footer .letter-question bdi {
+    display: inline-block;
+    vertical-align: bottom;
+    max-inline-size: clamp(3em, calc(50vw - 126px), 14em);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  /* Tapping a prompt moves focus off the textarea before click. Keep both
+     the field and the suggestion row steady through that focus transfer. */
+  [data-compact-writing] .letter-starter { min-height: 72px; }
+  [data-compact-writing] .letter-writing .vault-manuscript textarea.vault-letter-body {
+    min-height: 3lh;
+  }
+  /* On an empty page, reserve room for the toolbar, title and the whole
+     prompt. Use the visual viewport when only the keyboard changed. */
+  [data-compact-writing] .letter-writing:has(.letter-starter) .vault-manuscript textarea.vault-letter-body {
+    min-height: clamp(1.5lh, calc(var(--writing-height, 100dvh) - 15rem), 3lh);
+  }
+}

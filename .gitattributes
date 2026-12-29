@@ -1,0 +1,7 @@
+backend/internal/webui/dist/** -text linguist-generated=true
+frontend/public/ThirdPartyNotices.txt -text linguist-generated=true
+frontend/public/Fraunces-OFL.txt -text
+docs/licenses/Go-NOTICES.txt -text linguist-generated=true
+macos/AfterGlowCompanion/Resources/Fraunces-OFL.txt -text
+*.sh text eol=lf
+*.command text eol=lf

@@ -1,0 +1,13 @@
+/* On short screens a fixed title and footer would leave only one line for the cards.
+   Keep one scrollable surface, including the action buttons, in that layout. */
+@media screen and (max-height: 540px) {
+  .print-modal-panel:has(.setup-card-sheet) {
+    display: block;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .print-modal-body:has(.setup-card-sheet) {
+    overflow: visible;
+  }
+}

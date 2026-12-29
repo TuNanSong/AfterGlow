@@ -1,0 +1,46 @@
+name: afterglow
+
+services:
+  afterglow:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    image: afterglow:local
+    container_name: afterglow
+    restart: unless-stopped
+    init: true
+    stop_grace_period: 20s
+    # Bind strictly to loopback; terminate HTTPS in Caddy/Nginx reverse proxy.
+    ports:
+      - "127.0.0.1:${AFTERGLOW_HOST_PORT:-8080}:8080"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      AFTERGLOW_ADDR: "0.0.0.0:8080"
+      AFTERGLOW_DB_PATH: "/data/afterglow.db"
+      AFTERGLOW_DEBUG_WORKBENCH: "false"
+      GOMEMLIMIT: "768MiB"
+      GOGC: "50"
+    volumes:
+      - afterglow_data:/data
+    read_only: true
+    tmpfs:
+      - /tmp:noexec,nosuid,size=256m
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    logging:
+      driver: json-file
+      options:
+        max-size: "20m"
+        max-file: "5"
+    # Headroom for serialized 64 MiB Argon2id KDF + encrypted attachment bundles + Go runtime + SQLite WAL
+    mem_limit: 1024m
+    memswap_limit: 1024m
+    cpus: 1.0
+    pids_limit: 64
+
+volumes:
+  afterglow_data:

@@ -1,0 +1,144 @@
+@layer components {
+  /* Section names share the same left edge as the page title and the first sheet.
+     Reserve the small amber mark for the current section, never for a divider. */
+  .ag-sections {
+    display: flex;
+    align-items: center;
+    gap: clamp(20px, 4vw, 30px);
+    flex-wrap: wrap;
+    row-gap: 0;
+    min-height: 44px;
+  }
+  .ag-sections > :is(a, button, span) {
+    position: relative;
+    color: var(--color-ink-muted);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    min-width: 40px;
+    font-size: 14px;
+    line-height: 20px;
+    transition: color 150ms ease;
+  }
+  .ag-sections > :is([aria-current="page"], [aria-selected="true"]) {
+    color: var(--color-ink);
+    font-weight: 550;
+  }
+  .ag-sections > :is([aria-current="page"], [aria-selected="true"])::after {
+    position: absolute;
+    content: "";
+    inset-inline: 0;
+    margin-inline: auto;
+    bottom: 1px;
+    width: 1.25rem;
+    height: 3px;
+    border-radius: 2px;
+    background: var(--color-warm);
+    transform-origin: center;
+    animation: navLineIn 200ms var(--ease-out-quint);
+  }
+  .ag-sections > :is(a, button):hover { color: var(--color-ink); }
+
+  /* Local views use a filled selection, visually separate from the site sections. */
+  .ag-switcher {
+    display: flex;
+    width: fit-content;
+    max-width: 100%;
+    align-items: center;
+    gap: 3px;
+    padding: 3px;
+    background: color-mix(in srgb, var(--paper-inset) 88%, var(--color-ink) 3%);
+    border-radius: 12px;
+    overflow: auto hidden;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+  }
+  .ag-switcher::-webkit-scrollbar { display: none; }
+  .ag-switcher > button {
+    flex: 1 0 auto;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 38px;
+    padding: 6px clamp(12px, 1.45vw, 20px);
+    border-radius: 9px;
+    white-space: nowrap;
+    font-size: 13px;
+    line-height: 19px;
+    color: var(--color-ink-secondary);
+    transition: color 150ms, background-color 150ms, box-shadow 150ms;
+  }
+  .ag-switcher > button:hover { color: var(--color-ink); }
+  .ag-switcher > button[aria-selected="true"] {
+    font-weight: 550;
+    color: var(--color-ink);
+    background: var(--paper-sheet);
+    box-shadow: 0 1px 3px rgb(44 38 28 / 8%), 0 0 0 1px rgb(44 38 28 / 3%);
+  }
+  .ag-switcher > button:focus-visible {
+    outline: solid 2px var(--color-warm-text);
+    outline-offset: -2px;
+  }
+
+  .ag-guides {
+    display: grid;
+    grid-template-columns: minmax(0,1fr);
+    gap: 10px;
+    align-items: start;
+  }
+  .ag-guide {
+    min-width: 0;
+    border-radius: 12px;
+    background: color-mix(in srgb, var(--paper-inset) 69%, transparent);
+    transition: background-color 150ms ease;
+  }
+  .ag-guide:hover { background: var(--paper-inset); }
+  .ag-guide[open] { background: var(--paper-sheet); box-shadow: var(--shadow-card); }
+  .ag-guide > summary {
+    min-height: 52px;
+    padding: 10px 20px;
+    border-radius: inherit;
+    font-size: 14px;
+    line-height: 21px;
+    color: var(--color-ink-secondary);
+  }
+  .ag-guide > summary > span:last-child { color: var(--color-ink-muted); font-size: 13px; font-weight: 400; }
+  .ag-guide > summary > span:last-child > svg {
+    padding: 3px;
+    height: 23px;
+    width: 23px;
+    border-radius: 50%;
+    color: var(--color-ink-secondary);
+    background: color-mix(in srgb, var(--paper-sheet) 80%, transparent);
+  }
+  .ag-guide[open] > summary > span:last-child > svg { background: var(--paper-inset); }
+  .ag-guide > .disclosure-body {
+    padding: 2px 20px 16px;
+    overflow-wrap: anywhere;
+    color: var(--color-ink-secondary);
+    font-size: 13px;
+    line-height: 1.7;
+  }
+  .ag-guide > .disclosure-body > p + p { margin-top: 6px; }
+  .ag-guide[open] > summary { color: var(--color-ink); }
+  .ag-page-actions > .ag-control { min-height: 44px; }
+
+  @media (max-width: 639px) {
+    .ag-switcher { width: 100%; gap: 1px; }
+    .ag-switcher > button { min-height: 44px; padding-inline: clamp(6px, 2.1vw, 11px); }
+    .ag-page-header { row-gap: 10px; }
+    .ag-guide > summary { padding-inline: 16px; font-size: 13.5px; }
+    .ag-guide > .disclosure-body { padding-inline: 16px; }
+  }
+  @media (max-width: 364px) {
+    .ag-switcher > button { padding-inline: 5px; font-size: 12.5px; }
+  }
+  @media (forced-colors: active) {
+    .ag-switcher > [aria-selected="true"],
+    .ag-sections > :is([aria-current="page"], [aria-selected="true"]) {
+      outline: 2px solid Highlight;
+      outline-offset: -2px;
+    }
+  }
+}

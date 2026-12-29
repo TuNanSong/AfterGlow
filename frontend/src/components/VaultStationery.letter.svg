@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 102 80" fill="none">
+<defs>
+<linearGradient id="vs-letter-parchment" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#fffcf2"/><stop offset="0.5" stop-color="#f7efdf"/><stop offset="1" stop-color="#e9dbbf"/></linearGradient>
+<linearGradient id="vs-letter-front" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#fff3da"/><stop offset="0.5" stop-color="#efdbb9"/><stop offset="1" stop-color="#ddc19a"/></linearGradient>
+<linearGradient id="vs-letter-milk" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#fffdf5"/><stop offset="0.5" stop-color="#f7ead2"/><stop offset="1" stop-color="#e2c79a"/></linearGradient>
+<linearGradient id="vs-letter-edge" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#e8d5ae"/><stop offset="0.5" stop-color="#e2c795"/><stop offset="1" stop-color="#c0a174"/></linearGradient>
+<linearGradient id="vs-letter-rust" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#b86639"/><stop offset="0.5" stop-color="#943927"/><stop offset="1" stop-color="#82301c"/></linearGradient>
+<linearGradient id="vs-letter-scarlet" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#f3ad7f"/><stop offset="0.3333333333333333" stop-color="#cb653e"/><stop offset="0.6666666666666666" stop-color="#a24324"/><stop offset="1" stop-color="#762211"/></linearGradient>
+<filter id="vs-letter-noise" x="0%" y="0%" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".84" numOctaves="3" seed="19" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+<filter id="vs-letter-little" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="0.3" dy="1.7" stdDeviation="1.2" flood-color="#3d2a13" flood-opacity=".24"/></filter>
+<filter id="vs-letter-slip" x="-50%" y="-50%" width="210%" height="240%"><feDropShadow dx="0" dy="2.8" stdDeviation="3.2" flood-color="#654825" flood-opacity=".16"/><feDropShadow dx="0" dy=".8" stdDeviation=".48" flood-color="#4a3113" flood-opacity=".12"/></filter>
+<pattern id="vs-letter-grain" patternUnits="userSpaceOnUse" width="58" height="58"><rect width="58" height="58" filter="url(#vs-letter-noise)" opacity=".19"/></pattern>
+</defs>
+<g transform="rotate(-5 51 42)" filter="url(#vs-letter-slip)">
+<rect x="12" y="15" width="78" height="51" rx="2" fill="url(#vs-letter-edge)"/>
+<path d="M12 16L50 43L90 16V64Q90 66 87 66H15Q12 66 12 64Z" fill="url(#vs-letter-front)"/>
+<path d="M12 65L47 37Q51 34 55 37L90 65Q90 66 88 66H14Q12 66 12 65Z" fill="url(#vs-letter-milk)" stroke="#89663c" stroke-opacity=".26" stroke-width=".48"/>
+<path d="M13 64L42 40M89 64L60 40" stroke="#fffcf4" stroke-width="0.7" opacity="0.9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<g filter="url(#vs-letter-little)"><path d="M12 16Q12 15 14 15H88Q90 15 90 16L55 43Q51 46 47 43Z" fill="url(#vs-letter-parchment)" stroke="#fffdf4" stroke-width=".65"/></g>
+<rect x="12" y="15" width="78" height="51" rx="2" fill="url(#vs-letter-grain)"/>
+<g transform="translate(51 42) rotate(-6) scale(0.63)" filter="url(#vs-letter-little)">
+ <path d="M-12-4Q-11-10-6-11Q0-15 6-12Q12-10 12-4C15 0 13 7 9 9Q5 13 0 13Q-8 13-10 8Q-15 4-12-4" fill="url(#vs-letter-rust)"/>
+ <path d="M-12-5Q-11-10-6-11Q0-15 6-12Q12-10 12-4C15-1 12 7 9 8Q5 12 0 12Q-8 12-10 7Q-15 2-12-5" fill="url(#vs-letter-scarlet)"/>
+ <circle r="10.3" fill="#b74d2e" stroke="#8d331d" stroke-width=".8"/>
+ <circle cx="-.4" cy="-.5" r="10.2" fill="none" stroke="#f89e6a" opacity=".8" stroke-width="1"/>
+ <circle r="8.8" fill="none" stroke="#f1a158" opacity=".65" stroke-width=".55"/>
+ <g transform="translate(.3 .3) scale(.96)"><path d="M-3 7Q-2 5 0 0T3-7M-1 3L-4 0M1-2L-1-6M0 1L5-2" stroke="#823017" stroke-width="1.4" opacity="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M-1 2Q-6 2-5-3Q-2-2-1 2M.6-1Q-3-4-1-7Q2-4 .6-1M-2 5Q0 1 4 2Q3 6-2 5M1.4-3Q.5-7 5-8Q5-4 1.4-3M1 0Q3-4 6-4Q6-1 1 0" fill="#823017"/></g><g transform="translate(-.2 -.3) scale(.94)"><path d="M-3 7Q-2 5 0 0T3-7M-1 3L-4 0M1-2L-1-6M0 1L5-2" stroke="#f0a66c" stroke-width="0.82" opacity="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M-1 2Q-6 2-5-3Q-2-2-1 2M.6-1Q-3-4-1-7Q2-4 .6-1M-2 5Q0 1 4 2Q3 6-2 5M1.4-3Q.5-7 5-8Q5-4 1.4-3M1 0Q3-4 6-4Q6-1 1 0" fill="#f0a66c"/></g></g></g>
+</svg>

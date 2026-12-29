@@ -1,0 +1,53 @@
+{
+  "name": "AfterGlow",
+  "short_name": "AfterGlow",
+  "description": "把想交代的事，提前放好。",
+  "lang": "zh-CN",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#F9F6F0",
+  "theme_color": "#F9F6F0",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "立即签到报平安",
+      "short_name": "快速签到",
+      "description": "免密码直达面容/指纹或邮件令牌报平安页面",
+      "url": "/quick-checkin",
+      "icons": [{ "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "紧急撤回入口",
+      "short_name": "紧急撤回",
+      "description": "使用紧急撤回码立刻中止预警流程",
+      "url": "/kill-switch",
+      "icons": [{ "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ]
+}

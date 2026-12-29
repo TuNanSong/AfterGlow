@@ -1,0 +1,24 @@
+# Local Debug Workbench override (NEVER expose to public internet!)
+# Usage:
+#   docker compose -f deploy/docker-compose.yml -f deploy/docker-compose.debug.yml up --build
+name: afterglow-debug
+services:
+  afterglow:
+    container_name: afterglow-debug
+    image: afterglow:debug
+    env_file: !reset []
+    ports: !override
+      - "127.0.0.1:${AFTERGLOW_DEBUG_PORT:-18080}:8080"
+    environment:
+      AFTERGLOW_ADDR: "0.0.0.0:8080"
+      AFTERGLOW_DB_PATH: "/data/afterglow-debug.db"
+      AFTERGLOW_DEBUG_WORKBENCH: "true"
+      AFTERGLOW_DEBUG_ALLOW_NON_LOOPBACK: "true"
+      AFTERGLOW_TRUST_PROXY: "false"
+      AFTERGLOW_SMTP_HOST: ""
+      AFTERGLOW_SMTP_USER: ""
+      AFTERGLOW_SMTP_PASS: ""
+
+volumes:
+  afterglow_data:
+    name: afterglow_debug_data

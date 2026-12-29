@@ -1,0 +1,132 @@
+@layer components {
+  .ag-preference {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 9px;
+  }
+  .ag-preference-label {
+    align-self: center;
+    color: var(--color-ink);
+    font-size: 13px;
+    font-weight: 550;
+    line-height: 20px;
+  }
+  .ag-choice-set {
+    display: grid;
+    min-width: 0;
+    border-radius: 12px;
+    padding: 4px;
+    gap: 3px;
+    background: color-mix(in srgb, var(--paper-inset) 88%, var(--color-ink) 3%);
+  }
+  .ag-choice {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 42px;
+    min-width: 0;
+    padding: 6px 4px;
+    border-radius: 9px;
+    font-size: 13px;
+    line-height: 19px;
+    text-align: center;
+    color: var(--color-ink-secondary);
+    transition: color 150ms, background-color 150ms, box-shadow 150ms;
+  }
+  .ag-choice:disabled { opacity: .65; }
+  .ag-choice:not(:disabled):hover { color: var(--color-ink); background-color: rgb(255 255 255 / .4); }
+  .ag-choice.is-active, .ag-choice.is-active:not(:disabled):hover {
+    background: var(--paper-sheet);
+    color: var(--color-ink);
+    font-weight: 600;
+    box-shadow: 0 1px 4px rgb(44 38 28 / 10%), 0 0 0 1px rgb(44 38 28 / 4%);
+  }
+  .ag-choice.is-active.is-caution { color: var(--color-warm-text); }
+  .ag-choice:focus-visible { outline: solid 2px var(--color-warm-text); outline-offset: -2px; }
+  .ag-runtime-options {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+  .ag-runtime-options > button {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-width: 0;
+    gap: 8px;
+    padding: 16px 17px;
+    text-align: left;
+    border: 1px solid var(--rule);
+    border-radius: 12px;
+    background: color-mix(in srgb, var(--paper-sheet) 65%, transparent);
+    color: var(--color-ink);
+    transition: background-color .15s, border-color .15s, box-shadow .15s;
+  }
+  .ag-runtime-options > button:not(:disabled):hover { border-color: var(--rule-strong); background: var(--paper-sheet); }
+  .ag-runtime-options > button[aria-pressed="true"],
+  .ag-runtime-options > button[aria-pressed="true"]:hover {
+    border-color: var(--color-ink);
+    background: var(--paper-sheet);
+    box-shadow: var(--shadow-card);
+  }
+  .ag-runtime-options > button:disabled { opacity: .65; }
+  .ag-runtime-title {
+    display: flex;
+    width: 100%;
+    gap: 8px;
+    align-items: center;
+    font-weight: 600;
+    line-height: 21px;
+    font-size: 14px;
+  }
+  .ag-runtime-copy { color: var(--color-ink-secondary); font-size: 12.5px; line-height: 20px; text-wrap: pretty; }
+  .ag-runtime-check {
+    display: grid;
+    place-items: center;
+    margin-left: auto;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--color-ink);
+    color: var(--paper-sheet);
+  }
+  .ag-passive-limit {
+    display: grid;
+    grid-template-columns: minmax(0,1fr);
+    align-items: end;
+    gap: 8px 20px;
+  }
+  .ag-timing-protection {
+    display: grid;
+    grid-template-columns: minmax(0,1fr);
+    gap: 16px;
+    align-items: end;
+  }
+  .ag-time-details :is(.ag-policy-schedule, .ag-passive-limit, .ag-timing-protection):has([role="alert"]) {
+    align-items: start;
+  }
+  .ag-time-details .input { min-width: 0; }
+  .ag-time-details [role="group"] { min-width: 0; }
+  @media (min-width: 888px) {
+    .ag-timing-protection { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  }
+  @media (min-width: 640px) {
+    .ag-runtime-options { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 14px; }
+    .ag-passive-limit { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    .ag-passive-limit .ag-choice { min-height: 36px; }
+    .ag-passive-limit:has([role="alert"]) .ag-choice-set { margin-top: 26px; }
+    .ag-preference { grid-template-columns: clamp(116px, 11vw, 154px) minmax(0,1fr); gap: 8px 16px; }
+    .ag-preference > [role="alert"] { grid-column: 2; }
+  }
+  @media (max-width: 639px) {
+    .ag-runtime-options > button { padding: 13px 15px; gap: 4px; }
+    .ag-runtime-copy { padding-left: 24px; }
+    .ag-choice { min-height: 44px; padding: 5px 2px; }
+    .ag-choice-set { gap: 1px; padding: 3px; }
+  }
+  @media (max-width: 359px) { .ag-choice { font-size: 12px; } }
+  @media (forced-colors: active) {
+    .ag-runtime-options > button[aria-pressed="true"], .ag-choice.is-active { outline: 2px solid Highlight; outline-offset: -2px; }
+  }
+}

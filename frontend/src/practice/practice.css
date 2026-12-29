@@ -1,0 +1,325 @@
+@font-face{font-family:AfterGlow;src:url("../assets/fraunces-latin-600.woff2") format("woff2");font-weight:600;font-display:swap}
+:root{color-scheme:light;--ink:#181a24;--muted:#555863;--rule:#27233626;--clay:#83451d;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:#f9f6f0}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0 auto;max-width:1180px;min-height:100svh;padding:0 clamp(24px,6vw,84px) 35px;display:flex;flex-direction:column}
+header,nav,.brand,.note-head,.verified{display:flex;align-items:center;justify-content:space-between;gap:14px}
+header{padding:28px 0}
+.brand{font:600 22px/1 AfterGlow,Georgia,serif;gap:9px;letter-spacing:-.9px}
+.brand img{box-shadow:0 2px 9px #34304412;border-radius:24%}
+@media screen {
+  @supports (background-clip: text) or (-webkit-background-clip: text) {
+    .glow-text-sky {
+      background: linear-gradient(125deg, #2f5bea 0%, #7c6bf5 48%, #de7428 84%, #f59e0b 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+  }
+}
+
+@media (forced-colors: active) {
+  .glow-text-sky {
+    background: none;
+    -webkit-text-fill-color: currentColor;
+  }
+}
+nav,footer,.note-head,.verified{font-size:13px;color:var(--muted)}
+button,a,summary{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+button,a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;border:none;background:transparent;text-decoration:underline;text-underline-offset:5px;text-decoration-color:#27233652;padding:0}
+button:hover,a:hover,summary:hover{color:var(--clay);text-decoration-color:currentColor}
+:focus-visible{outline:3px solid #4d5898;outline-offset:4px}
+h1:focus{outline:none}
+
+main {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+}
+section, footer {
+  width: min(100%, 660px);
+  margin-inline: auto;
+}
+section { padding: 18px 0 32px }
+h1, h2, .paper strong, #body {
+  font-family: "Songti SC", "STSong", "Noto Serif CJK SC", "Source Han Serif SC", serif;
+}
+h1, h2, p, ol { margin: 0 }
+h1, h2 { font-weight: 600; line-height: 1.45 }
+h1 { font-size: clamp(28px, 3vw, 38px) }
+h2 { font-size: 20px }
+.note, #error { font-size: 13px; color: var(--muted); line-height: 1.75 }
+.note:not(:empty), #error:not(:empty) { margin-top: 12px }
+#error { color: #952e24 }
+.primary {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-width: 164px;
+  min-height: 48px;
+  background: var(--ink);
+  color: white;
+  text-decoration: none;
+  padding: 0 24px;
+  border-radius: 9px;
+  box-shadow: 0 6px 12px -7px #181a243d;
+  font-size: 15px;
+  font-weight: 500;
+}
+.primary:disabled, #open:disabled { opacity: .68; cursor: progress }
+nav button, nav a { min-width: 42px; text-decoration: none }
+nav a { margin-inline-end: -6px }
+
+/* A single open action for both the envelope and its label. */
+[data-step=sealed], #copied { text-align: center }
+#sealed-heading { font-size: clamp(28px, 3vw, 36px); letter-spacing: .05em }
+#open {
+  display: flex;
+  flex-direction: column;
+  margin: 22px auto 0;
+  width: min(100%, clamp(360px, 55svh, 464px));
+  gap: 24px;
+  text-decoration: none;
+}
+#open:focus-visible { outline: none }
+#open:focus-visible .primary { outline: 3px solid #4d5898; outline-offset: 4px }
+.art { position: relative; width: 100%; aspect-ratio: 1.46; user-select: none }
+.art:before{content:"";position:absolute;inset:-8% -6%;background:radial-gradient(ellipse closest-side at 58% 59%,#f4d1a895,transparent),radial-gradient(ellipse closest-side at 44% 43%,#cbd3fa93,transparent)}
+.paper,.ticket,article{border:1px solid #63503926;background:linear-gradient(125deg,#fffefa,#faf3e7);box-shadow:0 32px 57px -23px #49321e3b,0 7px 15px -7px #49321e25,inset 1px 1px white;border-radius:5px}
+.paper,.ticket{position:absolute}
+.paper{width:88%;height:66%;top:11%;left:6%;transform:rotate(-7deg);background:linear-gradient(103deg,#f3e6d3 0%,#fffaf0 42%,#f6ecdd 90%);color:#54422f;display:flex;justify-content:center;flex-direction:column;align-items:center}
+.paper strong{font-size:clamp(22px,2.25vw,32px);font-weight:500;letter-spacing:.15em;margin:4% 0 2%}
+.stamp{position:absolute;right:6%;top:10%;width:15%;aspect-ratio:.86;display:grid;place-items:center;background:#fffdf6;border:1px dashed #b19a82;transform:rotate(4deg)}
+.stamp img{width:80%;height:auto}
+.postmark{position:absolute;right:14%;top:18%;width:22%;transform:rotate(-8deg)}
+.postmark i{display:block;border-bottom:1px solid #59433160;border-radius:50%;margin:6% 0;height:3px}
+.sender{position:absolute;left:9%;bottom:12%;font-size:clamp(10px,1vw,14px);color:#756450}
+.ticket {
+  width: 42%;
+  aspect-ratio: 1.66;
+  bottom: 4%;
+  right: 2%;
+  transform: rotate(7deg);
+  padding: 4%;
+  background: linear-gradient(120deg,#fffefa 58%,#f6f3ef);
+  border-radius: 8px;
+  text-align: left;
+  color: var(--ink);
+}
+.ticket small{display:block;font-size:clamp(10px,1.1vw,13px);color:#555863}
+.ticket-mark{display:block;font:600 clamp(17px,1.8vw,22px)/1.6 AfterGlow,Georgia,serif;letter-spacing:-.04em}
+.ticket i{display:block;margin-top:4%;height:3px;background:repeating-linear-gradient(to right,#55586366 0 7px,transparent 7px 11px);width:90%}
+.ticket i:last-child{width:62%}
+
+/* A sheet of paper with a quiet margin for the postmark. */
+.stationery {
+  --gutter: clamp(32px, 5vw, 64px);
+  position: relative;
+  border: 0;
+  padding: 52px var(--gutter) 34px;
+  background: #fffefa;
+  box-shadow: 0 1px 2px #4429080c, 0 16px 38px -24px #59391236;
+  border-radius: 5px;
+  color: #302a24;
+}
+.postage {
+  position: absolute;
+  width: 115px;
+  height: auto;
+  right: calc(var(--gutter) * .65);
+  top: 20px;
+  pointer-events: none;
+}
+#letter-heading { font-size: 25px; margin-bottom: 36px }
+#body p {
+  white-space: pre-line;
+  font-size: 19px;
+  font-weight: 500;
+  line-height: 1.9;
+  letter-spacing: .025em;
+  text-wrap: balance;
+}
+#body p + p { margin-top: 18px }
+@media(min-width:560px){
+  #body p { word-break: keep-all; overflow-wrap: anywhere }
+}
+.verified {
+  gap: 6px 12px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  margin-top: 38px;
+  color: #3a6654;
+  line-height: 1.6;
+}
+.verified span:first-child { display: inline-flex; align-items: center; gap: 6px }
+.verified span:first-child::before {
+  content: "";
+  width: 9px;
+  height: 5px;
+  margin-top: -2px;
+  border: solid currentColor;
+  border-width: 0 0 1.6px 1.6px;
+  transform: rotate(-45deg);
+}
+#fingerprint {
+  font: 11px/1.6 ui-monospace, monospace;
+  white-space: nowrap;
+  color: #726b5e;
+  letter-spacing: .045em;
+}
+.reply {
+  margin: clamp(24px, 4svh, 42px) auto 0;
+  text-align: center;
+  max-width: 390px;
+}
+#choices {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 16px;
+}
+#choices button {
+  min-height: 46px;
+  text-decoration: none;
+  color: #332b24;
+  background: #fffefaad;
+  border: 1px solid #41342230;
+  border-radius: 9px;
+  line-height: 1.5;
+  font-size: 15px;
+}
+#feedback, #error { scroll-margin-bottom: 12px }
+#feedback[data-retry] { color: var(--clay) }
+
+/* The next real-world step follows the sample receipt. */
+[data-step=done] { max-width: 590px }
+[data-step=done] .stationery { padding-block: 46px }
+#done-heading { font-size: 30px }
+#done-heading + .note { margin-top: 6px; font-size: 15px }
+[data-step=done] h2 { margin-top: 40px }
+ol { padding-left: 1.2em; margin-top: 17px; line-height: 1.8; color: #50493f; font-size: 15px }
+li { padding-left: 8px; text-wrap: pretty }
+li + li { margin-top: 10px }
+li::marker { color: var(--clay); font: 600 16px AfterGlow, Georgia, serif }
+.finish { display: flex; justify-content: center; align-items: center; gap: 24px; margin-top: 32px }
+#show-letter { font-size: 14px; color: var(--muted) }
+#copied { color: #205a42 }
+#sample-url {
+  display: block;
+  margin: 8px auto 0;
+  padding: 11px;
+  width: min(100%, 28em);
+  border: 1px solid #55586391;
+  border-radius: 8px;
+  background: #fffefb;
+  color: var(--ink);
+  font-size: 16px;
+}
+
+footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 28px;
+  justify-content: center;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+details[open] { flex-basis: 100% }
+summary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  gap: 8px;
+  list-style: none;
+}
+summary::-webkit-details-marker { display: none }
+summary::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border: solid currentColor;
+  border-width: 0 1px 1px 0;
+  transform: rotate(45deg) translate(-1px, -1px);
+}
+details[open] summary::after { transform: rotate(225deg) }
+details div { padding: 8px 0 16px; line-height: 1.8; font-size: 14px; text-wrap: pretty }
+#export div { display: flex; flex-wrap: wrap; gap: 6px clamp(14px, 5vw, 24px) }
+#export p { flex-basis: 100% }
+details p + p { margin-top: 8px }
+details code { overflow-wrap: anywhere }
+details a, details button { color: var(--ink) }
+
+@media(max-width:790px){
+  body{max-width:590px}
+  header{padding:13px 0}
+  .brand{font-size:19px;gap:6px}
+  .brand img{width:26px;height:26px}
+  nav{gap:12px;font-size:12px}
+  body { padding-bottom: 16px }
+  section { padding: 12px 0 25px }
+  .stationery { --gutter: clamp(24px, 6vw, 36px); padding-block: 36px 26px }
+  .postage { width: 85px; top: 14px; right: 15px }
+  #letter-heading { font-size: 22px; margin-bottom: 27px }
+  #body p { font-size: 17px; line-height: 1.8; letter-spacing: .01em }
+  #open { max-width: 360px }
+  #body p + p { margin-top: 14px }
+  .verified { margin-top: 26px; font-size: 11px }
+  #fingerprint { font-size: 10px; letter-spacing: .025em }
+  .reply { margin-top: 26px }
+  .ticket { bottom: 2% }
+  .reply h2 { font-size: 19px }
+  #choices { gap: 8px; margin-top: 14px }
+  #choices button { font-size: 14px }
+  [data-step=done] .stationery { padding-block: 34px 30px }
+  #done-heading { font-size: 24px }
+  #done-heading + .note { font-size: 14px }
+  [data-step=done] h2 { margin-top: 32px; font-size: 19px }
+  ol { font-size: 14px; margin-top: 12px }
+  .finish { margin-top: 24px }
+  footer { gap: 0 22px; font-size: 12px }
+}
+@media(max-width:360px){
+  body{padding-inline:16px}
+  header{gap:7px}
+  nav{gap:9px}
+  .brand img{width:22px;height:22px}
+  .brand{font-size:17px}
+  .art:before { inset-inline: -12px }
+  .ticket { width: 42%; padding: 3.5%; bottom: -1% }
+  .stationery { --gutter: 20px; padding-block: 29px 22px }
+  #letter-heading { font-size: 21px; margin-bottom: 24px }
+  .postage { width: 76px; top: 11px; right: 12px }
+  #body p { font-size: 16px; line-height: 1.75 }
+  #fingerprint { letter-spacing: 0 }
+  .reply { margin-top: 18px }
+  #feedback:not(:empty) { margin-top: 7px }
+  #choices { gap: 6px; margin-top: 10px }
+  #choices button { min-height: 44px }
+  .finish { gap: 18px }
+  #done-heading { font-size: 23px }
+  .primary { min-width: 145px }
+}
+@media(hover:hover){
+  .primary:hover, #open:hover .primary { color: white; background: #353746 }
+  #choices button:hover { color: var(--clay); background: #fffefa; border-color: #a27b56 }
+}
+@media(prefers-reduced-motion:no-preference){
+  .paper, .ticket { transition: transform .35s cubic-bezier(.2,.65,.23,1) }
+  .primary, #choices button { transition: background-color .16s, border-color .16s, transform .16s }
+  #open:active .primary, button.primary:active, #choices button:active { transform: translateY(1px) }
+  .stationery { animation: place-letter .34s cubic-bezier(.23,.73,.29,1) }
+  .reply, .finish { animation: reply .25s ease-out .09s backwards }
+  @keyframes place-letter {
+    from { opacity: .4; transform: translateY(8px) rotate(-.45deg) }
+    to { opacity: 1; transform: none }
+  }
+  @keyframes reply {
+    from { opacity: .2; transform: translateY(4px) }
+    to { opacity: 1; transform: none }
+  }
+  @media(hover:hover) {
+    #open:hover .paper { transform: rotate(-4deg) translateY(-4px) }
+    #open:hover .ticket { transform: rotate(5deg) translateY(3px) }
+  }
+}

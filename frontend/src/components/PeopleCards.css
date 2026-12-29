@@ -1,0 +1,373 @@
+.people-cards { display: grid; grid-template-columns: minmax(0,1fr); }
+.people-card {
+  container: people-card / inline-size;
+  --people-quiet: var(--color-ink-secondary);
+}
+.people-card-body {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-areas:
+    "mark name more"
+    "mark contact more"
+    "status status status"
+    "actions actions actions";
+  align-items: start;
+  column-gap: 12px;
+  min-width: 0;
+}
+.people-card-mark { grid-area: mark; width: 44px; margin-top: 3px; color: var(--people-quiet); }
+.people-mac-mark {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  background: var(--paper-inset);
+  border-radius: 12px;
+}
+.people-card-name, .people-card-contact, .people-card-status {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.people-card-name { grid-area: name; font-size: 20px; line-height: 1.38; font-weight: 550; }
+.people-card-contact {
+  grid-area: contact;
+  margin-top: 2px;
+  color: var(--people-quiet);
+  font-size: 14px;
+  line-height: 1.55;
+}
+.people-card-status {
+  grid-area: status;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px clamp(10px, 3.5cqi, 20px);
+  margin-top: 15px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--color-ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+.people-card-status > span { white-space: nowrap; }
+.people-card-actions > :is(a,button), .people-card-more {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 8px 13px;
+  border-radius: var(--radius-control);
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 1.45;
+}
+.people-card-more {
+  grid-area: more;
+  color: var(--color-ink-secondary);
+  width: 44px;
+  padding-inline: 0;
+  margin-right: -9px;
+}
+.people-card-more:is(:hover,:focus-visible) { background: var(--paper-inset); }
+.person-options { display: grid; gap: 4px; }
+.person-options :is(button,a) {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 7px 12px;
+  border-radius: var(--radius-control);
+  font-size: 15px;
+  text-align: start;
+}
+.person-options :is(button,a):hover { background: var(--paper-inset); }
+.person-remove { color: var(--color-danger); }
+.print-modal-panel:has(.person-options) h2 { overflow-wrap: anywhere; }
+@container people-card (max-width: 18rem) {
+  .people-card-body {
+    grid-template-areas:
+      "mark name more"
+      "contact contact contact"
+      "status status status"
+      "actions actions actions";
+    align-items: center;
+    column-gap: 8px;
+  }
+  .people-card-mark { width: 34px; margin-top: 0; }
+  .people-card-contact { margin-top: 6px; }
+  .people-card-status { margin-top: 10px; gap: 4px 10px; }
+}
+@container people-card (min-width: 24.01rem) {
+  .people-card-body {
+    grid-template-areas:
+      "mark name more"
+      "mark contact more"
+      "mark status status"
+      "mark actions actions";
+    column-gap: 17px;
+  }
+  .people-card-mark { width: 50px; }
+  .people-card-status { margin-top: 8px; }
+}
+@container people-card (min-width: 43rem) {
+  .people-card-body {
+    grid-template-columns: auto minmax(0,1fr) auto auto;
+    grid-template-areas:
+      "mark name actions more"
+      "mark contact actions more"
+      "mark status actions more";
+    column-gap: 22px;
+  }
+  .people-card-mark { width: 54px; }
+  .people-card-name { font-size: 21px; }
+  .people-card-more { align-self: center; margin-top: 0; }
+}
+@media (min-width: 768px) {
+  .people-cards {
+    background: var(--paper-sheet);
+    border-radius: var(--radius-panel);
+    box-shadow: var(--shadow-card);
+    gap: 0;
+    padding-block: 5px;
+  }
+  .people-card.card { background: transparent; border: none; box-shadow: none; padding: 22px 26px; }
+}
+@media (max-width: 639px) {
+  .people-intro > :first-child { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; }
+  .people-intro > :first-child > * { margin-block: 0; }
+  .people-intro > :first-child > div:first-child { width: 100%; }
+  .people-specimen-key { flex-wrap: wrap; padding: 12px; gap: 10px; align-items: flex-start; }
+  .people-specimen-key .mono { font-size: 12px; }
+}
+
+/* The address book is a single sheet. A name and its handoff always travel together. */
+.people-directory .people-cards {
+  background: var(--paper-sheet);
+  box-shadow: var(--shadow-card);
+  border-radius: var(--radius-panel);
+  padding-block: 6px;
+}
+.people-directory .people-card {
+  padding: 14px 16px;
+  background: transparent;
+  box-shadow: none;
+  border: none;
+}
+.recipient-search {
+  display: flex;
+  align-items: center;
+  min-height: 46px;
+  padding-inline: 15px;
+  margin-bottom: 14px;
+  border-radius: var(--radius-control);
+  background: var(--paper-inset);
+  color: var(--color-ink-muted);
+  gap: 10px;
+}
+.recipient-search:focus-within { box-shadow: 0 0 0 2px var(--color-ink-secondary); }
+.recipient-search input {
+  min-width: 0;
+  width: 100%;
+  min-height: 44px;
+  font: inherit;
+  font-size: 16px;
+  color: var(--color-ink);
+  background: transparent;
+  outline: none;
+}
+.recipient-search input::-webkit-search-cancel-button { appearance: none; }
+.recipient-search svg { flex: none; }
+.recipient-search button {
+  display: grid;
+  place-items: center;
+  flex: 0 0 44px;
+  min-height: 44px;
+  margin-inline-end: -10px;
+  border-radius: var(--radius-control);
+}
+.recipient-search button:hover { color: var(--color-ink); }
+.recipient-search input::placeholder { font-size: 14px; color: var(--color-ink-muted); }
+.recipient-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  min-height: 120px;
+  color: var(--color-ink-muted);
+  font-size: 14px;
+}
+.recipient-empty button { min-height: 44px; color: var(--color-warm-text); }
+.people-directory .people-card-body {
+  grid-template-columns: auto minmax(0, 1fr) 34px;
+  grid-template-areas:
+    "mark name more"
+    "mark contact contact"
+    "mark status status"
+    "actions actions actions";
+  align-items: start;
+  column-gap: 10px;
+}
+.people-directory .people-card-mark { width: 41px; margin-top: 3px; }
+.people-directory .people-mac-mark { width: 36px; margin: 5px 3px 0 2px; }
+.recipient-seal {
+  display: grid;
+  place-items: center;
+  position: relative;
+  aspect-ratio: 1;
+  color: #994a2f;
+  font-size: 21px;
+  font-weight: 600;
+  line-height: 1;
+}
+.recipient-seal svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  transform: rotate(-2deg);
+  opacity: .8;
+}
+.recipient-seal bdi { text-transform: uppercase; }
+.recipient-heading {
+  grid-area: name;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 0 10px;
+  flex-wrap: wrap;
+  min-height: 44px;
+}
+.recipient-contents {
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+  min-height: 44px;
+  border-radius: var(--radius-control);
+  color: var(--color-warm-text);
+  font-size: 13px;
+  line-height: 1.5;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.recipient-contents:hover { text-decoration: underline; text-underline-offset: 4px; }
+.recipient-contents svg { flex: none; }
+.people-directory .people-card-contact { margin-top: 0; font-size: 13px; }
+.people-directory .people-card-contact strong { color: var(--color-ink); font-weight: 650; }
+.people-directory .people-card-status {
+  margin-top: 7px;
+  font-size: 12.5px;
+  line-height: 1.6;
+  gap: 3px 12px;
+  white-space: normal;
+}
+.people-directory .people-card-status > span { white-space: normal; }
+.recipient-paper { display: inline-flex; align-items: center; gap: 6px; color: var(--color-warm-text); }
+.recipient-paper::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--color-warm);
+}
+.recipient-paper[data-saved] { color: var(--color-ink-secondary); }
+.recipient-paper[data-saved]::before { background: var(--color-success); }
+.recipient-paper time { color: var(--color-ink-muted); font-size: 12px; }
+.recipient-practice[data-confirmed] { color: var(--color-success); }
+.people-directory .people-card-actions {
+  grid-area: actions;
+  margin-top: 13px;
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 6px;
+  color: var(--color-ink-secondary);
+}
+.people-directory .people-card-actions > :is(a,button) {
+  min-width: 0;
+  min-height: 44px;
+  gap: 6px;
+  background: transparent;
+  color: inherit;
+  padding: 8px 4px;
+  font-size: 14px;
+}
+.people-directory .people-card-actions > :only-child { grid-column: 1 / -1; }
+.people-directory .people-card-actions > [data-next] { background: var(--paper-inset); color: var(--color-ink); }
+.people-directory .people-card-actions > :is(a,button):hover {
+  color: var(--color-warm-text);
+  background: color-mix(in srgb, var(--paper-inset) 97%, var(--color-warm));
+}
+.people-directory .people-card-more { align-self: start; margin-top: 0; margin-left: -4px; }
+@container people-card (max-width: 19rem) {
+  .people-directory .people-card-body { column-gap: 8px; }
+  .people-directory .people-card-contact { margin-top: 2px; }
+  .people-directory .people-card-actions > :is(a,button) { font-size: 13px; }
+  .people-directory .people-card-mark { width: 37px; margin-top: 4px; }
+  .recipient-heading { column-gap: 6px; }
+}
+@container people-card (max-width: 14rem) {
+  .people-directory .people-card-body {
+    grid-template-areas: "mark name more" "contact contact contact" "status status status" "actions actions actions";
+  }
+  .people-directory .people-card-actions { grid-template-columns: minmax(0,1fr); }
+}
+@container people-card (max-width: 18.5rem) or (33rem <= width <= 38rem) {
+  .recipient-paper:has(+ .recipient-practice) time {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+@container people-card (min-width: 27rem) {
+  .people-directory .people-card-actions { grid-column: 2 / -1; }
+}
+@media (min-width: 768px) {
+  .people-directory .people-card { padding: 19px 25px; }
+  .people-directory .people-card-body { column-gap: 16px; }
+}
+@container people-card (min-width: 33rem) {
+  .people-directory .people-card-body {
+    grid-template-columns: 42px minmax(0,1fr) auto 36px;
+    grid-template-areas: "mark name actions more" "mark contact actions more" "mark status actions more";
+    align-items: center;
+  }
+  .people-directory .people-card-actions {
+    grid-column: actions;
+    margin: 0;
+    grid-template-columns: repeat(2,116px);
+  }
+  .people-directory .people-card-actions > :is(a,button) {
+    justify-content: start;
+    padding-inline: 8px 1px;
+  }
+  .people-directory .people-card-actions > :first-child:not(:only-child) { padding-inline-start: 19px; }
+  .people-directory .people-card-actions > :only-child { grid-column: -2 / -1; }
+  .people-directory .people-card-more { align-self: center; }
+}
+@container people-card (min-width: 37rem) {
+  .people-directory .people-card-actions { grid-template-columns: repeat(2,128px); }
+  .people-directory .people-card-actions > :is(a,button) { padding-inline: 18px 2px; }
+  .people-directory .people-card-actions > :first-child:not(:only-child) { padding-inline-start: 25px; }
+}
+@container people-card (min-width: 50rem) {
+  .people-directory .people-card-body {
+    grid-template-columns: 50px minmax(0,1fr) minmax(162px,21%) auto 36px;
+    grid-template-areas: "mark name status actions more" "mark contact status actions more";
+    align-items: center;
+  }
+  .people-directory .people-card-mark { width: 49px; margin-top: 0; }
+  .people-directory .people-mac-mark { width: 42px; margin-inline: 4px; }
+  .recipient-heading { column-gap: 14px; }
+  .recipient-seal { font-size: 25px; }
+  .people-directory .people-card-contact { font-size: 14px; }
+  .people-directory .people-card-status {
+    margin: 0;
+    display: grid;
+    justify-items: start;
+    grid-template-columns: minmax(0,1fr);
+    gap: 5px;
+    font-size: 13px;
+  }
+  .recipient-paper time { margin-inline-start: 2px; }
+  .recipient-practice { padding-inline-start: 11px; }
+}

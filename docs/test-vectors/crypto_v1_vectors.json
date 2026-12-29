@@ -1,0 +1,74 @@
+{
+  "schema_version": "afterglow.bundle.v1",
+  "crypto_suite": "ag-v1",
+  "description": "Deterministic cross-language golden vectors (with U+2028/U+2029, non-BMP emoji, and recovery subkeys) for Go, Web Crypto, and offline HTML decryptor.",
+  "owner_ed25519_seed_hex": "1111111111111111111111111111111111111111111111111111111111111111",
+  "owner_sign_pub_b64url": "0EqyMnQrtKs6E2i9RhXk5tAiSrcaAWuvhSCjMsl3hzc",
+  "owner_pub_fingerprint_hex": "10ba682c8ad13513",
+  "claim_key_hex": "303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f",
+  "claim_key_paper": "AGCK1-60RK4-CSM6M-V3EE1-S78XK-RF9Y7-X042G-J38H2-MCHT8-9554P-K2D9S-7XZN8",
+  "claim_key_id": "9fd2e9bbd4e2ff0b",
+  "claim_enc_key_hex": "6684820d3cc7726947af7896902b5eeaad189484841b0eebf5c600da3eeaeecc",
+  "recovery_code_hex": "606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f",
+  "recovery_code_paper": "AGRC1-C1GP4-RV4CN-K6ET3-9D9NP-RVBED-XR72W-KKEHT-QCXVR-F5X7P-Z3XFS-ZM1YG",
+  "recovery_auth_key_hex": "776ca9143a6e13816292ca2707e0b736ee446f03821a5766aeee90f5d29e0e39",
+  "recovery_kek_hex": "ea8a5e54f8cf783e9c995ec6dd47cad02541508c63e9455492937b78a263dde0",
+  "plaintext_utf8": "Afterglow Golden Vector v1 — 愿你平安，所有重要线索与密码说明在此。",
+  "signed_bundle": {
+    "manifest": {
+      "schema_version": "afterglow.bundle.v1",
+      "crypto_suite": "ag-v1",
+      "bundle_id": "00000000-0000-4000-8000-000000000101",
+      "release_id": "00000000-0000-4000-8000-000000000201",
+      "is_drill": true,
+      "item_id": "00000000-0000-4000-8000-000000000301",
+      "item_version": 1,
+      "created_at": "2026-12-22T15:00:00Z",
+      "owner_sign_pub_b64url": "0EqyMnQrtKs6E2i9RhXk5tAiSrcaAWuvhSCjMsl3hzc",
+      "recipient_id": "00000000-0000-4000-8000-000000000401",
+      "recipient_label": "Family-Drill\u2028\u2029\u003c\u003e\u0026\"🔐",
+      "wrapped_dek": {
+        "mode": "claim_key_v1",
+        "claim_key_id": "9fd2e9bbd4e2ff0b",
+        "nonce_b64url": "ERITFBUWFxgZGhsc",
+        "ciphertext_b64url": "iM6B7IP4eerrUdku32ew4jx0Q8WBn4t02VgkZv-AJPWLhKyC2AlWiqidIJMpPImp"
+      },
+      "payload": {
+        "nonce_b64url": "AQIDBAUGBwgJCgsM",
+        "ciphertext_b64url": "vB4_DBFn994Q5iL9U53taF12PA2CKnMRwg7vcAQrOUn0TOhybl8hhpnc35Joec-6HgiMZTAwiKooHe2BpuqEe4o_IlRGbwZvcisSv-iJeMs6SgKy7wv5TNkQGWTV0xTrPmeFkbzPqgs",
+        "aad_b64url": "AAAAE2FmdGVyZ2xvdy5idW5kbGUudjEAAAAkMDAwMDAwMDAtMDAwMC00MDAwLTgwMDAtMDAwMDAwMDAwMzAxAAAAATEAAAAHcGF5bG9hZA",
+        "ciphertext_sha256_b64url": "a40i7gblXc5jC1pwG4RH2EAuhElW2_1WFuYX-7ldUYs"
+      }
+    },
+    "owner_signature_b64url": "T1aXUbvWITDyYzmxRhh2aAOufc4v4DOpkAbG2Wico2H2Z6YyqN0dMAtXROiEAIcHuRKNXtG3G9s0Yv-RTNVtAw"
+  },
+  "tampered_bundle": {
+    "manifest": {
+      "schema_version": "afterglow.bundle.v1",
+      "crypto_suite": "ag-v1",
+      "bundle_id": "00000000-0000-4000-8000-000000000101",
+      "release_id": "00000000-0000-4000-8000-000000000201",
+      "is_drill": true,
+      "item_id": "00000000-0000-4000-8000-000000000301",
+      "item_version": 1,
+      "created_at": "2026-12-22T15:00:00Z",
+      "owner_sign_pub_b64url": "0EqyMnQrtKs6E2i9RhXk5tAiSrcaAWuvhSCjMsl3hzc",
+      "recipient_id": "00000000-0000-4000-8000-000000000401",
+      "recipient_label": "Tampered-Label",
+      "wrapped_dek": {
+        "mode": "claim_key_v1",
+        "claim_key_id": "9fd2e9bbd4e2ff0b",
+        "nonce_b64url": "ERITFBUWFxgZGhsc",
+        "ciphertext_b64url": "iM6B7IP4eerrUdku32ew4jx0Q8WBn4t02VgkZv-AJPWLhKyC2AlWiqidIJMpPImp"
+      },
+      "payload": {
+        "nonce_b64url": "AQIDBAUGBwgJCgsM",
+        "ciphertext_b64url": "vB4_DBFn994Q5iL9U53taF12PA2CKnMRwg7vcAQrOUn0TOhybl8hhpnc35Joec-6HgiMZTAwiKooHe2BpuqEe4o_IlRGbwZvcisSv-iJeMs6SgKy7wv5TNkQGWTV0xTrPmeFkbzPqgs",
+        "aad_b64url": "AAAAE2FmdGVyZ2xvdy5idW5kbGUudjEAAAAkMDAwMDAwMDAtMDAwMC00MDAwLTgwMDAtMDAwMDAwMDAwMzAxAAAAATEAAAAHcGF5bG9hZA",
+        "ciphertext_sha256_b64url": "a40i7gblXc5jC1pwG4RH2EAuhElW2_1WFuYX-7ldUYs"
+      }
+    },
+    "owner_signature_b64url": "T1aXUbvWITDyYzmxRhh2aAOufc4v4DOpkAbG2Wico2H2Z6YyqN0dMAtXROiEAIcHuRKNXtG3G9s0Yv-RTNVtAw"
+  },
+  "wrong_owner_pub_b64url": "oJql9HpnWYAv-VX43C0qFKXJnSO-l_hkEn_5ODRVpPA"
+}

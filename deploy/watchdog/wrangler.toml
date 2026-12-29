@@ -1,0 +1,15 @@
+name = "afterglow-watchdog"
+main = "cloudflare-worker.js"
+compatibility_date = "2026-01-01"
+
+[vars]
+PEER_ID = "cf-edge-watchdog-1"
+
+# Create a KV namespace first:
+#   npx wrangler kv namespace create AFTERGLOW_ANCHOR_KV
+# Then fill in the returned id below and run:
+#   npx wrangler secret put ANCHOR_SECRET
+#   npx wrangler deploy
+[[kv_namespaces]]
+binding = "AFTERGLOW_ANCHOR_KV"
+id = "REPLACE_WITH_YOUR_KV_NAMESPACE_ID"

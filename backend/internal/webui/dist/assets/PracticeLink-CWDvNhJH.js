@@ -1,0 +1,1 @@
+import{t as e}from"./arrow-up-right-CIZ4pQ6Y.js";import{U as t}from"./index-BNBZ-0L9.js";var n=t();function r({children:t,className:r}){return n.jsxs(`a`,{href:`/practice#preview`,target:`_blank`,rel:`noopener noreferrer`,"aria-description":`在新标签页试读，关闭后继续`,title:`在新标签页试读，关闭后继续`,className:r,children:[t,n.jsx(e,{size:14,className:`ml-1`,"aria-hidden":`true`})]})}export{r as t};

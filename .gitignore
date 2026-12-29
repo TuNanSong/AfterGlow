@@ -1,0 +1,49 @@
+# OS & Editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+
+# Env, Secrets & Backups
+.env
+.env.*
+!.env.example
+.dev.vars
+.wrangler/
+deploy/.backup.pass
+*.backup.pass
+*.pem
+*.key
+*.token.key
+*.db
+*.db-shm
+*.db-wal
+*.agbak
+*.agbak.sha256
+backups/
+data/
+
+# Go backend, macOS Swift & Release Artifacts
+backend/afterglow
+backend/bin/
+backend/dist/
+backend/coverage.out
+macos/AfterGlowCompanion/.build/
+macos/AfterGlowCompanion/.swiftpm/
+release/
+*.exe
+*.test
+
+# Frontend & E2E Reports
+frontend/node_modules/
+frontend/dist/
+frontend/standalone/
+frontend/*.tsbuildinfo
+frontend/.vite/
+playwright-report/
+test-results/
+*.log
+npm-debug.log*
+pnpm-debug.log*
+yarn-error.log*

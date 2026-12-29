@@ -1,0 +1,168 @@
+/* Keep the shared Modal's focus trap and dismissal, but constrain scrolling
+   to the options so the result count and actions always stay in view. */
+.print-modal-backdrop:has(.vault-filters) {
+  background: rgba(36, 31, 22, .18);
+  -webkit-backdrop-filter: blur(9px) saturate(.8);
+  backdrop-filter: blur(9px) saturate(.8);
+}
+
+.print-modal-panel:has(.vault-filters) {
+  width: min(412px, 100%);
+  max-height: calc(100dvh - 60px);
+  padding: 20px 28px 26px;
+  border-radius: 22px;
+  color: var(--color-ink);
+  box-shadow: 0 36px 112px -20px #16132136, 0 2px 6px #29241b0d;
+}
+
+.print-modal-panel:has(.vault-filters) > .no-print {
+  padding: 0;
+  background: transparent;
+}
+
+.print-modal-panel:has(.vault-filters) > .no-print[aria-hidden="true"] { display: none; }
+
+.print-modal-panel:has(.vault-filters) h2 {
+  font-size: 22px;
+  line-height: 1.4;
+  font-weight: 550;
+  letter-spacing: .03em;
+}
+
+.print-modal-panel:has(.vault-filters) > .no-print > button {
+  width: 44px;
+  height: 44px;
+  margin-right: -12px;
+}
+
+.print-modal-body:has(> .vault-filters) {
+  flex: 0 1 auto;
+  margin-inline: -12px;
+  padding: 12px 12px 0;
+  scrollbar-width: thin;
+}
+
+.vault-filters__group {
+  min-width: 0;
+  padding: 0;
+  border: 0;
+}
+
+.vault-filters__group + .vault-filters__group { margin-top: 16px; }
+.vault-filters__group legend {
+  margin-bottom: 5px;
+  padding: 0;
+  color: var(--color-ink-muted);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: .045em;
+  line-height: 20px;
+}
+
+.vault-filters__row {
+  display: grid;
+  width: 100%;
+  grid-template-columns: 21px minmax(0, 1fr) max-content 19px;
+  align-items: center;
+  gap: 10px;
+  min-height: 46px;
+  padding: 6px 0;
+  scroll-margin-block: 4px;
+  border-radius: 10px;
+  font-size: 15.5px;
+  font-weight: 400;
+  line-height: 1.6;
+  letter-spacing: .01em;
+  text-align: left;
+}
+
+.vault-filters__row > svg { color: #525361; }
+.vault-filters__row bdi { overflow-wrap: anywhere; }
+.vault-filters__count {
+  color: var(--color-ink-muted);
+  font-size: 13px;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+
+.vault-filters__check {
+  display: grid;
+  place-items: center;
+  justify-self: end;
+  width: 18px;
+  height: 18px;
+  margin-right: 1px;
+  border: 1px solid #b8b6af;
+  border-radius: 50%;
+}
+
+.vault-filters__row[aria-pressed="true"] { color: #191a24; font-weight: 560; }
+.vault-filters__row[aria-pressed="true"] > svg { color: inherit; }
+.vault-filters__row[aria-pressed="true"] .vault-filters__check {
+  background: #191a24;
+  color: white;
+  border-color: transparent;
+}
+
+.vault-filters__row:focus-visible {
+  outline: 2px solid var(--color-warm-text);
+  outline-offset: -2px;
+  box-shadow: none;
+}
+.vault-filters__row:disabled { opacity: .6; }
+.vault-filters__row:active:not(:disabled) { background: #f7f3ec; }
+
+@media (hover: hover) {
+  .vault-filters__row:not(:disabled):hover { color: var(--color-warm-text); }
+}
+
+.vault-filters__footer { padding-top: 18px; }
+.vault-filters__note {
+  color: var(--color-warm-text);
+  font-size: 13px;
+  margin-bottom: 10px;
+}
+.vault-filters__note:empty { display: none; }
+.vault-filters__actions {
+  display: grid;
+  grid-template-columns: minmax(48px, 1fr) minmax(0, 3.25fr);
+  align-items: center;
+  gap: 16px;
+}
+.vault-filters__actions button {
+  min-height: 48px;
+  font-size: 15px;
+  padding-inline: 4px;
+  border-radius: 12px;
+}
+.vault-filters__actions button:first-child { color: #4b4c58; font-weight: 400; }
+.vault-filters__actions button:last-child:not(:disabled, :hover) { background: #161821; }
+
+@media (max-width: 699px) {
+  .print-modal-backdrop:has(.vault-filters) {
+    padding: 0;
+    align-items: flex-end;
+    background: rgba(29, 25, 20, .20);
+    -webkit-backdrop-filter: blur(3px);
+    backdrop-filter: blur(3px);
+  }
+  .print-modal-panel:has(.vault-filters) {
+    width: 100%;
+    max-width: none;
+    max-height: min(93dvh, calc(100dvh - env(safe-area-inset-top, 0px) - 10px));
+    padding: 16px 24px max(24px, calc(12px + env(safe-area-inset-bottom, 0px)));
+    border-radius: 24px 24px 0 0;
+  }
+}
+
+@media (max-height: 638px) {
+  .print-modal-panel:has(.vault-filters) { padding: 10px 20px max(15px, env(safe-area-inset-bottom, 0px)); }
+  .print-modal-panel:has(.vault-filters) h2 { font-size: 21px; }
+  .print-modal-body:has(> .vault-filters) { padding-top: 6px; }
+  .vault-filters__row { min-height: 44px; font-size: 15px; }
+  .vault-filters__group + .vault-filters__group { margin-top: 10px; }
+  .vault-filters__footer { padding-top: 12px; }
+  .vault-filters__actions button { min-height: 46px; }
+}
