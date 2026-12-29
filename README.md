@@ -1,14 +1,12 @@
 <p align="center">
   <picture>
-    <source media="(max-width: 640px)" srcset="docs/images/readme/afterglow-mobile.webp">
+    <source media="(max-width: 699px), (min-width: 768px) and (max-width: 959px)" srcset="docs/images/readme/afterglow-mobile.webp">
     <img src="docs/images/readme/afterglow.webp" width="100%" alt="AfterGlow · 让 Agent 替我处理身后事。如果有一天我不在了，请照着这份清单，一件一件办好。">
   </picture>
 </p>
 
 <p align="center">
-  <a href="https://github.com/TuNanSong/AfterGlow/releases/latest"><strong>下载最新版</strong></a> &nbsp;·&nbsp;
-  <a href="https://github.com/TuNanSong/AfterGlow/releases/download/v0.3.4/AfterGlow-Practice.html"><strong>离线拆一封样信</strong></a> &nbsp;·&nbsp;
-  <a href="#快速启动">自己部署</a>
+  <a href="https://github.com/TuNanSong/AfterGlow/releases/latest"><strong>下载最新版</strong></a>&nbsp;·&nbsp;<a href="https://github.com/TuNanSong/AfterGlow/releases/download/v0.3.4/AfterGlow-Practice.html"><strong>离线样信</strong></a>&nbsp;·&nbsp;<a href="#快速启动">自己部署</a>
 </p>
 
 **AfterGlow** 是一个可以自己部署的数字遗产平台。你可以提前写下遗言，把照片和文件留给指定的人。你还可以让 **Mac 上的 Agent 按你生前的安排，替你处理身后事。**
@@ -21,7 +19,7 @@
 
 <p align="center">
   <picture>
-    <source media="(max-width: 640px)" srcset="docs/images/readme/agent-mobile.webp">
+    <source media="(max-width: 699px), (min-width: 768px) and (max-width: 959px)" srcset="docs/images/readme/agent-mobile.webp">
     <img src="docs/images/readme/agent.webp" width="100%" alt="AfterGlow 交接清单和设备页面。交接安排选择先备份再移交、仅本机 Agent 自动执行。工作室的 Mac 可查看权限与自检，也可发起试跑。">
   </picture>
 </p>
@@ -56,7 +54,7 @@
 
 <p align="center">
   <picture>
-    <source media="(max-width: 640px)" srcset="docs/images/readme/vault-mobile.webp">
+    <source media="(max-width: 699px), (min-width: 768px) and (max-width: 959px)" srcset="docs/images/readme/vault-mobile.webp">
     <img src="docs/images/readme/vault.webp" width="100%" alt="私密信匣的三封信，分别指定妈妈、阿南和仅自己可见。">
   </picture>
 </p>
@@ -69,7 +67,7 @@
 
 <p align="center">
   <picture>
-    <source media="(max-width: 640px)" srcset="docs/images/readme/check-in-mobile.webp">
+    <source media="(max-width: 699px), (min-width: 768px) and (max-width: 959px)" srcset="docs/images/readme/check-in-mobile.webp">
     <img src="docs/images/readme/check-in.webp" width="100%" alt="日常报平安页面显示 Mac 自动报平安和下次提醒时间。进入异议期后，本人仍可报平安并撤回。">
   </picture>
 </p>
@@ -80,7 +78,7 @@
 
 <p align="center">
   <picture>
-    <source media="(max-width: 640px)" srcset="docs/images/readme/letter-mobile.webp">
+    <source media="(max-width: 699px), (min-width: 768px) and (max-width: 959px)" srcset="docs/images/readme/letter-mobile.webp">
     <img src="docs/images/readme/letter.webp" width="100%" alt="离线样信《外婆的老照片》。小满打开信封，读到外婆照片的存放位置和暗号「桂花糖」。">
   </picture>
   <br>
