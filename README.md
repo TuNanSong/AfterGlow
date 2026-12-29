@@ -1,123 +1,211 @@
-# <img src="frontend/public/icon-192.png" alt="" width="36" align="center"> AfterGlow
+<p align="center">
+  <picture>
+    <source media="(max-width: 640px)" srcset="docs/images/readme/afterglow-mobile.webp">
+    <img src="docs/images/readme/afterglow.webp" width="100%" alt="AfterGlow · 让 Agent 替我处理身后事。如果有一天我不在了，请照着这份清单，一件一件办好。">
+  </picture>
+</p>
 
-**如果有一天我不在了，谁能替我完成留下的心愿？**
+<p align="center">
+  <a href="https://github.com/TuNanSong/AfterGlow/releases/latest"><strong>下载最新版</strong></a> &nbsp;·&nbsp;
+  <a href="https://github.com/TuNanSong/AfterGlow/releases/download/v0.3.4/AfterGlow-Practice.html"><strong>离线拆一封样信</strong></a> &nbsp;·&nbsp;
+  <a href="#快速启动">自己部署</a>
+</p>
 
-AfterGlow 是一个可以自己部署的数字遗产平台。提前写好信、存好照片和文件，为每一份内容指定收件人。你还可以把需要处理的事写进清单，交给 Mac 上的 Agent。
+**AfterGlow** 是一个可以自己部署的数字遗产平台。你可以提前写下遗言，把照片和文件留给指定的人。你还可以让 **Mac 上的 Agent 按你生前的安排，替你处理身后事。**
 
-比如，把和妈妈的合影单独备份，再把和朋友一起做的作品页存成快照。符合你设定的交付条件后，本机 Agent 才能按授权范围执行。你可以提前自检、试跑，看看还有哪些权限需要确认。
+## 我想交给 Agent 的两件事
 
-[**下载最新版**](https://github.com/TuNanSong/AfterGlow/releases/latest) · [**离线拆一封样信**](https://github.com/TuNanSong/AfterGlow/releases/download/v0.3.4/AfterGlow-Practice.html) · [**如何选择安装包**](docs/DOWNLOADS.md) · [**部署说明**](#快速启动)
+> 把我和妈妈这些年的合影单独存一份，省得她一张张找。还有我和阿南一起做的作品页，也替我留一份。
 
-开通账号和拆信需要浏览器支持 Ed25519。建议使用更新到当前版本的浏览器。使用 Chrome 时请确认[版本为 137 或更高](https://developer.chrome.com/release-notes/137)。访问自建站点请使用 HTTPS，本地试用可用回环地址。
+我先选好合影所在的文件夹，填上作品页的网址。等交付条件满足，Agent 就会把合影单独备份，把公开网页存成快照，并在我的 Mac 上生成交接档案。
+
+<p align="center">
+  <picture>
+    <source media="(max-width: 640px)" srcset="docs/images/readme/agent-mobile.webp">
+    <img src="docs/images/readme/agent.webp" width="100%" alt="AfterGlow 交接清单和设备页面。交接安排选择先备份再移交、仅本机 Agent 自动执行。工作室的 Mac 可查看权限与自检，也可发起试跑。">
+  </picture>
+</p>
+
+如果还想给阿南留一份作品说明，可以单独授权自己的 **AI Agent**，让它为公开的作品目录写一份导读，告诉阿南从哪个文件开始看。
+
+### 交付前，先在自己的 Mac 上试跑
+
+1. **连接 Mac。** 在「守望 → Mac 伴侣」连接设备，只授权需要的动作和文件夹。
+2. **写下安排。** 在「信匣 → 建清单」选择「照片与回忆线索」，把「由谁处理」设为「仅本机 Agent 自动执行」。也可以选「本机 Agent + 亲友协同」。
+3. **选好动作和设备。** 展开「本机伴侣动作」，按需添加「导出媒体」「网页快照」和「交接包」。在「留给谁」选择「指定亲友或本机伴侣」，勾选对应的 Mac，加密保存。
+4. **先试跑。** 回到「Mac 伴侣」，查看「权限与自检」，点「试跑」看回执。默认只做演练，确认权限和范围后再启用实际执行。
+
+**想让妈妈直接收到照片？** Agent 导出的备份会留在 Mac 上。要寄给妈妈的那一份，在信匣点「加附件」，提前选好照片，指定她为收件人。
+
+<details>
+<summary>哪些事由本机完成？什么时候才会调用 AI？</summary>
+
+文件导出、网页快照和交接档案由 Mac 伴侣内置的执行器完成，无需调用大模型。
+
+要让 AI 整理作品说明，需预先配置本机 Agent CLI 的模板，并单独授权。此功能仅对「照片与回忆」中允许展示标准摘要的非高敏任务开放。
+
+本机伴侣默认处于演练状态。实际执行需要本人签名、设备授权和本机明确启用 `--armed`。高敏内容不交给外部 Agent CLI。详见 [Agent 执行与授权说明](docs/architecture/LEGACY_AND_AGENT_CONTRACT.md)。
+
+</details>
 
 ## 从写信到交付
 
-- **写好，先自己保管。** 一套实例由一位本人管理。信件正文和附件在浏览器里加密。可以先封存给自己，之后再决定交给谁。
-- **平时，照常用电脑。** 启用自动报平安后，解锁 Mac 就能更新平安记录。长期失联会触发提醒，默认还要经过亲友核实和异议期。
-- **收信时，也能离线读。** 亲友事先备好纸卡、密文和离线工具，断网也可以验证和阅读。只想试试，可下载样信，或打开自己实例的 `/practice`。
+### 哪一份给谁，由你决定
 
-- 先看[本版说明](docs/RELEASE-0.3.4.md)，了解网站改动与本地验收步骤。
-- 只在双方同意后寄出演练包。服务商受理、亲友读到和核对暗号是三个不同阶段。
-- 不在标题、称呼中填写秘密。这些信息与收信邮箱、投递状态需要服务端处理。
-- 启动交付后，已发出或在途的文件可能无法撤回。请保留独立备份。
+《我们俩的合影》留给妈妈，《最后一帧》留给阿南。至于那本《拍摄日记》，可以只留给自己。每封信都能单独指定收件人，写完也可以先封存。
 
-## 使用边界
+<p align="center">
+  <picture>
+    <source media="(max-width: 640px)" srcset="docs/images/readme/vault-mobile.webp">
+    <img src="docs/images/readme/vault.webp" width="100%" alt="私密信匣的三封信，分别指定妈妈、阿南和仅自己可见。">
+  </picture>
+</p>
 
-1. **没心跳 ≠ 死亡**：任何超时信号只证明“长期无法确认存活”，绝不直接等价于死亡判定。
-2. **默认拒绝无人值守的不可逆破坏**：所有私密内容交付均默认受多级时间屏障、防误触冷静期、紧急撤回码（Kill-Switch）与见证人核实保护（独居 0 见证模式须经显式高风险确认）；本地伴侣清理与外部 Agent CLI 能力默认拉上保险栓（`armed=false`），须按需分项授权并显式解锁 `--armed`。
-3. **诚实的零知识与信任边界**：
-   - **私密信匣内容（书信、清单、加密附件）**：浏览器端独立 `DEK` 加密，Owner Ed25519 私钥签名防伪造；服务端不接触明文与信匣主密码。
-   - **通知与系统凭据（SMTP、Webhook、提醒通道等）**：属于最小权限能力令牌，与私密信匣内容严格隔离。
-   - **明确承认残余风险**：纯浏览器端零知识可防离线数据库泄露，但无法免疫“已被篡改的主节点前端代码”；详见 [安全策略](SECURITY.md) 与 [威胁模型](docs/architecture/THREAT_MODEL.md)。
-4. **脱离服务器仍可长期离线验真与解密**：每条交付记录采用独立 `DEK` 信封加密与 Owner 签名；亲友凭彩排时预先保存并验真的单文件 `afterglow-decrypt.html`、加密归档与纸质交接卡，即可完全离线验证来源并解密。
-5. **像维护消防设备一样做年检**：内置依赖体检（发信、证书、外部抗回滚锚点、备份状态、见证人有效性）、Shamir 门限拆卡与可随时演练的恢复流程。
+### 万一我只是忘了报平安呢？
+
+启用自动报平安后，日常解锁 Mac 就能更新记录。长期没有回应，AfterGlow 会先提醒你。默认还要经过冷静期、亲友核实和异议期，**只有足够多的见证人确认你仍然失联，且异议期内无人反对，才会开始交付。**
+
+亲友有疑问可以暂停交付。交付开始前，你也可以点「报平安并撤回」。
+
+<p align="center">
+  <picture>
+    <source media="(max-width: 640px)" srcset="docs/images/readme/check-in-mobile.webp">
+    <img src="docs/images/readme/check-in.webp" width="100%" alt="日常报平安页面显示 Mac 自动报平安和下次提醒时间。进入异议期后，本人仍可报平安并撤回。">
+  </picture>
+</p>
+
+### 亲友收到的信，长什么样？
+
+[下载《外婆的老照片》](https://github.com/TuNanSong/AfterGlow/releases/download/v0.3.4/AfterGlow-Practice.html)，用浏览器打开，拆开信封，试着回一句暗号。不用注册，断网也能读，不会发送邮件。
+
+<p align="center">
+  <picture>
+    <source media="(max-width: 640px)" srcset="docs/images/readme/letter-mobile.webp">
+    <img src="docs/images/readme/letter.webp" width="100%" alt="离线样信《外婆的老照片》。小满打开信封，读到外婆照片的存放位置和暗号「桂花糖」。">
+  </picture>
+  <br>
+  <sub>以上均为 AfterGlow 实际界面截图，人物、信件和交接安排使用演示数据。</sub>
+</p>
+
+正式交付前，和亲友一起演练一次。提前保存好纸质交接卡、加密归档和核验过的离线工具 `afterglow-decrypt.html`，即使将来网站停了，也能离线验证来源、解密读信。
+
+<p align="center"><strong>希望你永远用不上它。</strong></p>
 
 ## 运行方式
 
-AfterGlow 支持在初始化页与治理设置页（`ACTIVE` 态）按需选择三种使用形态，并由部署形态确定性派生状态机运行画像：
+| 我想怎么用 | 运行方式 | Mac 关机时 |
+| --- | --- | --- |
+| 用自己的电脑托管 | **只用 Mac**，在本机运行网站和伴侣 | 本机服务暂停，重新开机后按规则继续 |
+| 寄信不依赖家里的电脑开机 | **服务器 + Mac**，服务器负责计时、核实和发信，Mac 执行本地清单 | 服务器可以继续交付，Mac 重新上线后补领任务 |
+| 先写信，以后再接入设备 | **只用服务器**，独立运行网站和邮件交付 | 没有绑定 Mac 时，无法执行本地清单 |
 
-- **云服务器与 Mac 协同（`DUAL_CORE` → `SERVER_24X7`，推荐）**：云端 7×24 负责生命脉搏计时、多通道催签、见证核实、亲友零知识邮件交付与公开遗言托管；Mac 伴侣（`afterglow-companion` + `afterglow-mcp`）负责日常无感保活（屏幕解锁 + 非锁屏真实键鼠活跃 + 经活跃校验的 MCP 保活）、Apple Reminders 提醒同步，以及死后双链路执行（0 Token 原生 Go 执行器优先兜底 + 本地白名单 Agent CLI 唤起承接非高敏个性化遗愿）。Mac 临时关机不阻塞云端交付，日后开机自动补执行。
-- **仅用这台 Mac（`MAC_STANDALONE` → `DESKTOP_SLEEP_TOLERANT`，无服务器）**：本机通过 macOS `launchd` 常驻控制面与伴侣，默认启用 `ACTIVE` 期休眠容忍策略（缓冲期仍严守 1h 停机重置、禁止跳级、时钟倒退拦截与通知实发倒计时）及纯出站通道，建议搭配免费 Cloudflare Workers 看门狗与异域应急镜像提供彻底断电失联兜底。
-- **仅用云服务器（`CLOUD_ONLY` → `SERVER_24X7`，暂不连 Mac）**：100% 云端独立闭环，无需本机伴侣即可完整运行，未来随时可绑定 Mac 升级。
+[选择安装包](docs/DOWNLOADS.md) · [查看 v0.3.4 更新](docs/RELEASE-0.3.4.md) · [了解三种运行方式](docs/architecture/LEGACY_AND_AGENT_CONTRACT.md)
 
-## 项目文档
+## 使用边界
 
-- [双核三态架构、无感伴侣、MCP 与死后双链路执行契约](docs/architecture/LEGACY_AND_AGENT_CONTRACT.md)
-- [威胁模型与动作授权矩阵](docs/architecture/THREAT_MODEL.md)
-- [零知识密码学、来源签名与离线解密包规范](docs/architecture/CRYPTO_SPEC.md)
-- [状态机不变量、双运行策略、外部抗回滚锚点与恢复演练规范](docs/architecture/STATE_MACHINE_AND_RECOVERY.md)
-- [域模型、业务闭环验证与前后端 API 契约](docs/architecture/API_AND_DOMAIN_CONTRACT.md)
-- [安全漏洞披露与支持边界](SECURITY.md)
-- [法律与平台合规边界指南](LEGAL_BOUNDARIES.md)
+- **超时只表示暂时联系不上。** AfterGlow 无法判定死亡，也不能代替法定遗嘱。跳过见证人须单独确认风险。已寄出或在途的内容可能无法撤回。
+- **正文和附件在浏览器里加密。** 服务端仍要处理标题、称呼、邮箱和投递状态，请勿把秘密写在这些位置。使用前请确认站点和前端代码可信。
+- **给重要资料留独立备份。** 经双方同意再寄出演练包，和亲友核对暗号。定期检查设备权限、发信服务、见证人和恢复卡。
+
+<details>
+<summary>加密、离线恢复与运行限制</summary>
+
+每套实例由一位本人管理。书信、清单和附件采用独立数据密钥加密，并由本人使用 Ed25519 签名。服务端无需取得信匣主密码或正文。通知通道凭据另行保管。浏览器端加密无法抵御被篡改的站点代码。
+
+可使用门限拆卡、依赖体检、紧急撤回码和加密热备。发信服务受理、亲友读到、双方核对暗号是三个不同阶段。请定期演练恢复，并检查证书和外部防回滚记录。
+
+仅用 Mac 时，远程核实需要亲友能访问你的站点。长期断电请另做异地备份和外部监测。初始化后可在正常运行期间切换运行方式，跨主机迁移仍需独立备份和恢复。
+
+</details>
 
 ## 快速启动
 
-### 前置条件
+只想先看看效果，可以[下载演示包](docs/DOWNLOADS.md)。演示使用临时数据库和模拟邮箱，请使用虚构资料。Mac 下载版未经 Apple 公证。
 
-- **源码构建**：Go 1.26+、Node.js 22+（含 npm）
-- **生产部署**：Linux 服务器（建议 2C2G 及以上）、Docker Engine + Docker Compose v2.24.4 或更高、已解析到服务器公网 IP 的自有域名（放行 TCP 80 / TCP 443 / UDP 443，用于自动 HTTPS 与 Face ID / Touch ID 通行密钥）
+开通和拆信需要浏览器支持 Ed25519。Chrome 请使用 [137 或更高版本](https://developer.chrome.com/release-notes/137)。正式站点使用 HTTPS，本机试用可用回环地址。
 
-### 方式一：本地全功能调试工作台（推荐首次体验）
+### 从源码在本机试用
 
-一键构建前端、内嵌进单 Go 二进制并以本机 `127.0.0.1:8080` 启动调试模式（内置模拟时钟、Mock SMTP 发件箱与演练剧场）：
+准备 Go 1.26+、Node.js 22+ 和 npm，在仓库根目录运行以下命令。
 
 ```bash
 make run-debug
 ```
 
-未设置 `AFTERGLOW_BOOTSTRAP_TOKEN` 时，未开通实例会在受保护的启动日志生成随机开通码。自行设置的开通码不会打印。浏览器打开 `http://127.0.0.1:8080/setup`。只想试读时可打开 `/practice`。
+打开 `http://127.0.0.1:8080/setup`，用启动日志中的一次性开通码初始化。自行设置了 `AFTERGLOW_BOOTSTRAP_TOKEN` 时，直接使用该值，日志不会显示它。只想试读样信可访问 `http://127.0.0.1:8080/practice`。
 
-调试工作台默认用 `./data/afterglow-debug-v3.db`。旧版未标记的调试库请保留，使用 `make run-debug DEBUG_DB=./data/try-local.db` 指向新文件。严禁指向正式数据。
+调试工作台含模拟时钟、模拟邮箱和演练工具，默认数据库为 `./data/afterglow-debug-v3.db`。保留旧调试库时，可用 `make run-debug DEBUG_DB=./data/try-local.db` 指向新文件。请勿指向正式数据。
 
-### 方式二：生产服务器一键部署（Docker + Caddy 自动 HTTPS，推荐）
+<details>
+<summary><strong>在 Linux 服务器部署 · Docker 与 Caddy</strong></summary>
 
-生产模式默认关闭调试工作台并要求配置真实 SMTP：
+准备 Linux 服务器（建议至少 2 核、2 GB 内存）、Docker Engine、Docker Compose v2.24.4+、已解析到服务器的域名和可用的 SMTP 服务。使用 Caddy 自动配置 HTTPS 时，放行 TCP 80、TCP 443 和 UDP 443。
+
+首次安装先创建配置文件，然后编辑 `deploy/.env`，填写 `AFTERGLOW_DOMAIN` 和 SMTP 凭据。备份口令单独离线保管，不要写入 `deploy/.env`。
 
 ```bash
 [ -e deploy/.env ] || (umask 077 && set -C && cat deploy/.env.example > deploy/.env)
 chmod 600 deploy/.env
-# 编辑 deploy/.env，填写 AFTERGLOW_DOMAIN 与真实 SMTP 凭据（严禁将备份口令写入 deploy/.env）
+```
 
-# 仅在首次安装且没有口令文件时创建。请将口令另行离线保管。
+确认配置后再启动。已有站点先核对镜像、数据卷和外部入口，完成备份和恢复演练。
+
+```bash
 if [ ! -e /etc/afterglow-backup.pass ] && [ ! -e deploy/.backup.pass ]; then
   (umask 077 && set -C && openssl rand -hex 32 > deploy/.backup.pass) || exit 1
 fi
-
-# 一键启动 AfterGlow + Caddy 自动 HTTPS（升级时自动触发升级前加密热备）
 bash deploy/tencent-cloud-deploy.sh
 ```
 
-共用已有 Nginx 时，保留已有反向代理。将 `AFTERGLOW_DOMAIN` 留空以禁用 Caddy，单独设置 `AFTERGLOW_PUBLIC_BASE_URL`、WebAuthn 来源与 RP ID、代理信任和本机端口。核对 [Nginx 示例](deploy/nginx-afterglow.conf.example) 后使用相同部署脚本。已部署站点先确认镜像、数据卷与外部入口，执行备份和恢复演练。专用脚本不负责改动宿主机反向代理。
+使用已有 Nginx 时，保留原反向代理并将 `AFTERGLOW_DOMAIN` 留空以禁用 Caddy。单独设置 `AFTERGLOW_PUBLIC_BASE_URL`、WebAuthn 来源与 RP ID、代理信任和本机端口。对照 [Nginx 示例](deploy/nginx-afterglow.conf.example) 后再运行部署脚本。脚本不会替你改动宿主机的反向代理。
 
-Docker 调试工作台使用独立项目、独立卷和 `127.0.0.1:18080`。请使用 Compose v2.24.4+。
+</details>
+
+<details>
+<summary><strong>用 Docker 启动独立调试环境</strong></summary>
+
+使用 Docker Compose v2.24.4+，调试工作台使用独立项目、独立卷和 `127.0.0.1:18080`。
 
 ```bash
 docker compose -f deploy/docker-compose.yml -f deploy/docker-compose.debug.yml up --build
 ```
 
-### 加密热备与恢复演练
+</details>
+
+<details>
+<summary><strong>加密热备与恢复演练</strong></summary>
+
+在线备份默认写入 `/var/backups/afterglow`。恢复演练会核对 SHA-256、验证并解密备份，以只读方式检查数据库和审计链。
 
 ```bash
-# 执行在线一致性 Argon2id + AES-256-GCM 加密热备（默认写入 /var/backups/afterglow）
 bash deploy/backup-sqlite.sh
-
-# 在最小权限隔离环境中执行 SHA-256 校验、AEAD 解密与只读审计链验真
-bash deploy/restore-drill.sh /var/backups/afterglow/<最新文件>.agbak
+printf '请输入要验证的 .agbak 文件完整路径 '
+read -r BACKUP_FILE
+bash deploy/restore-drill.sh "$BACKUP_FILE"
 ```
 
-> 异机灾备提示：请同时妥善保管 `/data/afterglow.db.token.key`（或在 `deploy/.env` 中固定 `AFTERGLOW_TOKEN_ENC_KEY`），以确保迁移至新主机后既有一次性报平安/核实链接仍可解密。
+异机恢复还需妥善保管 `/data/afterglow.db.token.key`，或在 `deploy/.env` 中固定 `AFTERGLOW_TOKEN_ENC_KEY`，以便迁移后继续解密原有的一次性报平安和核实链接。
 
-### 运行完整测试与校验
+</details>
+
+<details>
+<summary><strong>运行测试与部署校验</strong></summary>
 
 ```bash
 make test
 make deploy-validate
 ```
 
-这些命令运行前端单测、类型检查、生产打包、后端 `go vet` 与 `go test -race ./...`、嵌入式资源检查、离线解密互通、部署保护测试和三种 Compose 配置解析。仅有独立 Compose 命令时，可传入 `COMPOSE_BIN=/path/to/docker-compose`。另见[浏览器实测](docs/RELEASE-0.3.1.md)。
+覆盖前端单测、类型检查、生产打包、后端 `go vet` 和 `go test -race ./...`、嵌入式资源、离线解密互通、部署保护和三种 Compose 配置。只有独立 Compose 命令时，可传入 `COMPOSE_BIN=/path/to/docker-compose`。另见[浏览器实测](docs/RELEASE-0.3.1.md)。
+
+</details>
+
+## 项目文档
+
+- [本机 Agent、Mac 伴侣与 MCP](docs/architecture/LEGACY_AND_AGENT_CONTRACT.md) · [交付流程与恢复演练](docs/architecture/STATE_MACHINE_AND_RECOVERY.md)
+- [威胁模型与动作授权](docs/architecture/THREAT_MODEL.md) · [加密、签名与离线解密](docs/architecture/CRYPTO_SPEC.md) · [数据模型与 API](docs/architecture/API_AND_DOMAIN_CONTRACT.md)
+- [安全策略与漏洞披露](SECURITY.md) · [法律与平台边界](LEGAL_BOUNDARIES.md)
 
 ## 许可协议（License）
 
-本项目采用自定义源码可用许可 **MIT + NO CLAUDE License (`LicenseRef-MITNC-1.0`)** 发布。
-
-> **合规提示**：由于该许可明文排除了 Anthropic 及 Claude 相关主体与模型，按 OSI 开源定义它属于**源码可用（Source-Available）**而非 OSI 标准开源协议；具体排他条款及 TDM 权利保留在不同司法管辖区的法律执行力取决于当地法律与事实认定。详见 [LICENSE](LICENSE)。
+AfterGlow 使用自定义源码可用许可 [MIT + NO CLAUDE License](LICENSE)（`LicenseRef-MITNC-1.0`）。该许可排除了 Anthropic 及 Claude 相关主体与模型，不属于 OSI 标准开源许可。具体条款和文本与数据挖掘权利保留请参阅许可原文。
